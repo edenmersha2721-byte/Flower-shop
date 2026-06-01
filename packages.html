@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom & Petal — Luxury Floral Event Packages</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rose:      #C8718A;
+  --rose-lt:   #FBE8ED;
+  --rose-dk:   #8B3A52;
+  --blush:     #FADADD;
+  --blush-md:  #F6C1C7;
+  --blush-dk:  #F2A8B2;
+  --cream:     #FEF9F9;
+  --warm:      #FDF2F4;
+  --white:     #FFFFFF;
+  --text:      #2C1A22;
+  --text-mid:  #6B3F50;
+  --text-lt:   #B08090;
+  --border:    rgba(200,113,138,0.15);
+  --shadow:    0 4px 24px rgba(44,26,34,0.07);
+  --shadow-lg: 0 16px 48px rgba(44,26,34,0.12);
+  --radius:    18px;
+  --radius-sm: 12px;
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'Jost', sans-serif;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img { display: block; width: 100%; }
+button { cursor: pointer; font-family: var(--ff-body); }
+input, select, textarea { font-family: var(--ff-body); }
+
+/* ─── Pages ─── */
+.page { display: none; min-height: 100vh; animation: fadeUp 0.5s ease; }
+.page.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* ─── Navbar ─── */
+ nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(253,248,240,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 clamp(1rem, 5vw, 3rem);
+  display: flex; align-items: center; justify-content: space-between;
+  height: 76px;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+nav.scrolled {
+  background: rgba(253,248,240,0.97);
+  box-shadow: var(--shadow);
+}
+.nav-brand-wrap { display: flex; flex-direction: column; cursor: pointer; text-decoration: none; }
+.nav-brand {
+  font-family: var(--ff-display); font-size: 1.65rem;
+  color: var(--rose-dk);
+  font-style: italic; line-height: 1;
+}
+.nav-brand span { color: var(--sage); font-style: normal; }
+.nav-tagline { font-size: 0.65rem; color: var(--text-lt); letter-spacing: 0.14em;
+  text-transform: uppercase; margin-top: 3px; }
+
+.nav-links {
+  display: flex; align-items: center; gap: 0.25rem; list-style: none;
+}
+.nav-links a {
+  text-decoration: none; color: var(--text-mid);
+  font-size: 0.875rem; font-weight: 500;
+  padding: 0.5rem 0.9rem; border-radius: 50px;
+  transition: color var(--transition), background var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0.3rem; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 1.5px; background: var(--rose);
+  transition: width var(--transition);
+  border-radius: 2px;
+}
+.nav-links a:hover { color: var(--rose); }
+.nav-links a:hover::after { width: 60%; }
+.nav-links a.active { color: var(--rose-dk); }
+.nav-links a.active::after { width: 60%; }
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center; gap: 0.4rem;
+  padding: 0.6rem 1.4rem; border-radius: 50px;
+  background: var(--rose); color: white;
+  font-size: 0.875rem; font-weight: 500; text-decoration: none;
+  border: none; transition: all var(--transition);
+  box-shadow: 0 4px 16px rgba(200,82,107,0.3);
+}
+.nav-cta:hover { background: var(--rose-dk); transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,82,107,0.35); }
+
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+
+/* ─── Hero ─── */
+.hero {
+  background: linear-gradient(160deg, #FBE8ED 0%, #FDF2F4 45%, #FFF5F7 100%);
+  padding: clamp(3.5rem, 9vw, 7rem) clamp(1rem, 5vw, 3.5rem);
+  text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle 2px at 20% 30%, rgba(200,113,138,0.18) 0%, transparent 100%),
+    radial-gradient(circle 1.5px at 80% 20%, rgba(200,113,138,0.12) 0%, transparent 100%),
+    radial-gradient(circle 1px at 60% 70%, rgba(200,113,138,0.10) 0%, transparent 100%);
+}
+.hero-badge {
+  display: inline-block; background: var(--rose-lt); color: var(--rose-dk);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 50px; margin-bottom: 1.25rem;
+  border: 1px solid var(--blush-md);
+}
+.hero h1 {
+  font-family: var(--ff-display); font-size: clamp(2.6rem, 6.5vw, 4.4rem);
+  color: var(--rose-dk); line-height: 1.12; margin-bottom: 1.1rem;
+  font-weight: 600;
+}
+.hero h1 em { color: var(--rose); font-style: italic; }
+.hero p { font-size: 1.05rem; color: var(--text-mid); max-width: 540px; margin: 0 auto 2.2rem; line-height: 1.75; font-weight: 300; }
+
+.search-wrap { max-width: 560px; margin: 0 auto; position: relative; }
+.search-wrap input {
+  width: 100%; padding: 1rem 1.25rem 1rem 3.4rem;
+  border: 2px solid var(--blush-md); border-radius: 50px;
+  background: var(--white); color: var(--text);
+  font-size: 0.97rem; outline: none;
+  box-shadow: var(--shadow);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.search-wrap input:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(200,113,138,0.1); }
+.search-wrap input::placeholder { color: var(--text-lt); }
+.search-icon { position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--rose); font-size: 1.05rem; pointer-events: none; }
+
+/* ─── Section Header ─── */
+.section-header { padding: 2.8rem clamp(1rem, 5vw, 3.5rem) 1.2rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.section-header h2 { font-family: var(--ff-display); font-size: 2rem; color: var(--rose-dk); font-weight: 600; }
+.section-header .count { font-size: 0.82rem; color: var(--text-lt); background: var(--blush); border-radius: 20px; padding: 4px 12px; }
+
+/* ─── Event Grid ─── */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.75rem;
+  padding: 0 clamp(1rem, 5vw, 3.5rem) 5rem;
+}
+
+/* ─── Event Card ─── */
+.event-card {
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+.event-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-lg); }
+.event-card:hover .card-img img { transform: scale(1.08); }
+
+.card-img { overflow: hidden; height: 230px; position: relative; }
+.card-img img { height: 100%; object-fit: cover; transition: transform 0.55s cubic-bezier(0.4,0,0.2,1); }
+.card-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: rgba(255,255,255,0.93); color: var(--rose-dk);
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 50px; backdrop-filter: blur(8px);
+  border: 1px solid rgba(200,113,138,0.2);
+}
+.card-icon {
+  position: absolute; top: 14px; right: 14px;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(255,255,255,0.93); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem; border: 1px solid rgba(200,113,138,0.2);
+}
+
+.card-body { padding: 1.2rem 1.4rem 1.4rem; }
+.card-name { font-family: var(--ff-display); font-size: 1.3rem; color: var(--text); margin-bottom: 0.4rem; font-weight: 600; }
+.card-desc { font-size: 0.855rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 1.1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 300; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; }
+.card-price { font-size: 1rem; font-weight: 600; color: var(--rose-dk); }
+.card-price span { font-size: 0.72rem; color: var(--text-lt); font-weight: 400; }
+
+/* ─── No Results ─── */
+.no-results { text-align: center; padding: 5rem 2rem; }
+.no-results .nr-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.no-results h3 { font-family: var(--ff-display); font-size: 1.6rem; color: var(--text-mid); margin-bottom: 0.5rem; }
+.no-results p { color: var(--text-lt); }
+
+/* ─── Detail Page ─── */
+.detail-hero {
+  min-height: 420px; position: relative; display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+.detail-hero-img { position: absolute; inset: 0; object-fit: cover; height: 100%; width: 100%; }
+.detail-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(44,26,34,0.72) 0%, rgba(44,26,34,0.2) 60%, transparent 100%);
+}
+.detail-hero-content {
+  position: relative; z-index: 2; padding: 2.5rem clamp(1.5rem, 5vw, 4rem); width: 100%;
+}
+.detail-hero-badge {
+  display: inline-block; background: rgba(255,255,255,0.2); color: #fff;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 50px; backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3); margin-bottom: 0.75rem;
+}
+.detail-hero-content h1 { font-family: var(--ff-display); font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; font-weight: 600; line-height: 1.15; margin-bottom: 0.5rem; }
+.detail-hero-content p { color: rgba(255,255,255,0.82); font-size: 1rem; font-weight: 300; max-width: 600px; }
+
+.detail-wrap { max-width: 1160px; margin: 0 auto; padding: 2.5rem clamp(1rem, 5vw, 3.5rem) 5rem; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  color: var(--text-mid); font-size: 0.88rem; background: none; border: none; padding: 0;
+  margin-bottom: 2rem; transition: color var(--transition);
+}
+.back-btn:hover { color: var(--rose); }
+
+.detail-layout { display: grid; grid-template-columns: 1fr 360px; gap: 3rem; align-items: start; }
+@media (max-width: 860px) { .detail-layout { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* Description */
+.detail-section { margin-bottom: 3rem; }
+.detail-section-title { font-family: var(--ff-display); font-size: 1.5rem; color: var(--rose-dk); margin-bottom: 1rem; font-weight: 600; position: relative; padding-bottom: 0.75rem; }
+.detail-section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 48px; height: 2px; background: var(--blush-md); border-radius: 2px; }
+.detail-desc { font-size: 0.97rem; line-height: 1.8; color: var(--text-mid); font-weight: 300; }
+
+/* Gallery */
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.gallery-item { border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 1; cursor: pointer; }
+.gallery-item img { height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+.gallery-item:hover img { transform: scale(1.1); }
+.gallery-item:first-child { grid-column: span 2; grid-row: span 1; aspect-ratio: 2/1; }
+
+/* Features */
+.features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.feature-item {
+  background: var(--warm); border-radius: var(--radius-sm);
+  padding: 1.1rem 1.25rem; display: flex; align-items: flex-start; gap: 0.85rem;
+  border: 1px solid var(--border);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.feature-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.feature-check { width: 28px; height: 28px; border-radius: 50%; background: var(--rose-lt); color: var(--rose); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.8rem; border: 1px solid var(--blush-md); }
+.feature-text .ft { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+.feature-text .fs { font-size: 0.78rem; color: var(--text-lt); margin-top: 2px; }
+
+/* Testimonials */
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+.testi-card {
+  background: var(--white); border-radius: var(--radius-sm);
+  padding: 1.4rem 1.5rem; border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition);
+}
+.testi-card:hover { transform: translateY(-3px); }
+.testi-stars { color: var(--rose); font-size: 0.9rem; margin-bottom: 0.75rem; letter-spacing: 2px; }
+.testi-text { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 1rem; font-style: italic; font-weight: 300; }
+.testi-author { display: flex; align-items: center; gap: 0.7rem; }
+.testi-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--blush-md), var(--rose-lt)); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; color: var(--rose-dk); flex-shrink: 0; }
+.testi-name { font-size: 0.85rem; font-weight: 500; color: var(--text); }
+.testi-event { font-size: 0.75rem; color: var(--text-lt); }
+
+/* FAQ */
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q {
+  width: 100%; background: none; border: none; padding: 1.1rem 0;
+  display: flex; align-items: center; justify-content: space-between;
+  text-align: left; font-size: 0.95rem; font-weight: 500; color: var(--text);
+  cursor: pointer; gap: 1rem; transition: color var(--transition);
+}
+.faq-q:hover { color: var(--rose); }
+.faq-arrow { width: 22px; height: 22px; border-radius: 50%; background: var(--rose-lt); color: var(--rose); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.75rem; transition: transform var(--transition); }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-item.open .faq-a { max-height: 200px; }
+.faq-a p { padding: 0 0 1.1rem; font-size: 0.88rem; color: var(--text-mid); line-height: 1.72; font-weight: 300; }
+
+/* Related Events */
+.related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.related-card {
+  background: var(--white); border-radius: var(--radius-sm);
+  overflow: hidden; border: 1px solid var(--border);
+  cursor: pointer; transition: transform var(--transition), box-shadow var(--transition);
+}
+.related-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.related-card:hover .related-img img { transform: scale(1.08); }
+.related-img { overflow: hidden; height: 130px; }
+.related-img img { height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+.related-body { padding: 0.85rem 1rem 1rem; }
+.related-name { font-family: var(--ff-display); font-size: 1.05rem; color: var(--text); font-weight: 600; margin-bottom: 0.25rem; }
+.related-price { font-size: 0.82rem; color: var(--rose); font-weight: 500; }
+
+/* Sidebar Booking Card */
+.booking-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 1.75rem; box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border); position: sticky; top: 96px;
+}
+.booking-card h3 { font-family: var(--ff-display); font-size: 1.3rem; color: var(--rose-dk); margin-bottom: 0.25rem; font-weight: 600; }
+.booking-price { font-size: 2rem; font-weight: 600; color: var(--rose); margin-bottom: 0.25rem; }
+.booking-price span { font-size: 0.85rem; color: var(--text-lt); font-weight: 400; }
+.booking-avail { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: #3E6642; background: #EAF2EB; padding: 4px 12px; border-radius: 50px; margin-bottom: 1.25rem; }
+.booking-avail::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.booking-avail.full { color: #8B3A52; background: var(--rose-lt); }
+.booking-divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.booking-meta { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+.booking-meta-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
+.booking-meta-item .bml { color: var(--text-lt); }
+.booking-meta-item .bmv { font-weight: 500; color: var(--text); }
+.booking-note { font-size: 0.78rem; color: var(--text-lt); text-align: center; margin-top: 0.85rem; line-height: 1.6; }
+
+/* ─── Modal ─── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(44,26,34,0.55); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white); border-radius: var(--radius);
+  width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto;
+  padding: 2.2rem;
+  transform: translateY(30px) scale(0.97); transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: var(--shadow-lg);
+}
+.modal-overlay.open .modal { transform: none; }
+.modal-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem; }
+.modal-header h2 { font-family: var(--ff-display); font-size: 1.5rem; color: var(--rose-dk); font-weight: 600; }
+.modal-close { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--border); background: none; color: var(--text-mid); font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all var(--transition); }
+.modal-close:hover { border-color: var(--rose); color: var(--rose); }
+
+/* Form */
+.form-row { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 500px) { .form-row.cols-2 { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.form-group label { font-size: 0.82rem; font-weight: 500; color: var(--text-mid); }
+.form-group label .req { color: var(--rose); margin-left: 2px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.78rem 1rem; border: 1.5px solid var(--blush-md);
+  border-radius: var(--radius-sm); background: var(--warm); color: var(--text);
+  font-size: 0.92rem; outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--rose); background: var(--white);
+  box-shadow: 0 0 0 3px rgba(200,113,138,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 90px; }
+.form-group .error { font-size: 0.78rem; color: #C0392B; display: none; }
+.form-group.has-error input, .form-group.has-error select, .form-group.has-error textarea { border-color: #E74C3C; }
+.form-group.has-error .error { display: block; }
+
+/* Success message */
+.success-msg {
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  padding: 2rem; text-align: center;
+}
+.success-msg.show { display: flex; animation: fadeUp 0.5s ease; }
+.success-icon { width: 80px; height: 80px; border-radius: 50%; background: var(--rose-lt); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.2rem; border: 2px solid var(--blush-md); }
+.success-msg h3 { font-family: var(--ff-display); font-size: 1.5rem; color: var(--rose-dk); margin-bottom: 0.5rem; }
+.success-msg p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.65; max-width: 340px; }
+
+/* ─── Footer ─── */
+footer {
+  background: var(--text); color: rgba(255,255,255,0.5);
+  padding: 3rem clamp(1rem, 5vw, 3.5rem) 2rem;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 2rem; margin-bottom: 2.5rem; }
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+.footer-brand { font-family: var(--ff-display); font-size: 1.55rem; color: rgba(255,255,255,0.9); font-style: italic; margin-bottom: 0.5rem; }
+.footer-tagline { font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+.footer-about { font-size: 0.82rem; line-height: 1.7; color: rgba(255,255,255,0.45); font-weight: 300; }
+.footer-col h4 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 1rem; }
+.footer-col a { display: block; font-size: 0.83rem; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 0.5rem; transition: color var(--transition); }
+.footer-col a:hover { color: var(--blush); }
+.footer-socials { display: flex; gap: 0.6rem; margin-top: 0.75rem; }
+.social-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); font-size: 0.9rem; text-decoration: none; transition: all var(--transition); }
+.social-btn:hover { border-color: var(--blush); color: var(--blush); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; font-size: 0.78rem; text-align: center; }
+
+/* ─── Scroll to Top ─── */
+#scrollTop {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--rose); color: var(--white); border: none;
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  box-shadow: 0 4px 16px rgba(200,113,138,0.45);
+  opacity: 0; pointer-events: none; transition: opacity var(--transition), transform var(--transition);
+  cursor: pointer;
+}
+#scrollTop.visible { opacity: 1; pointer-events: all; }
+#scrollTop:hover { transform: translateY(-2px); }
+
+/* ─── Hamburger ─── */
+.hamburger { display: none; background: none; border: none; flex-direction: column; gap: 5px; padding: 4px; cursor: pointer; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--rose-dk); border-radius: 2px; transition: all 0.3s; }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu {
+  display: none; position: fixed; inset: 76px 0 0;
+  background: var(--white); z-index: 150; padding: 2rem;
+  flex-direction: column; gap: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.mobile-menu.open { display: flex; animation: fadeUp 0.3s ease; }
+.mobile-menu a { font-size: 1rem; color: var(--text-mid); text-decoration: none; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+@media (max-width: 700px) { .hamburger { display: flex; } .nav-links { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- ══════ NAV ══════ -->
+<nav id="navbar">
+  <a href="index.html" class="nav-brand-wrap">
+   
+    
+  </a>
+
+  
+
+  <div class="nav-right">
+    <a href="contact.html" class="nav-cta">Inquire Now</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+<nav>
+  <div onclick="showPage('home')" style="cursor:pointer">
+    <div class="nav-brand">Bloom <span>&</span> Petal</div>
+    <div class="nav-tagline">Premium Flower Shop</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="packages.html" class="active">Packages</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    
+  </ul>
+  <div style="display:flex;gap:0.75rem;align-items:center">
+    <button class="btn btn-outline" onclick="showPage('home')" style="font-size:0.8rem;padding:0.45rem 1rem">🌸 Browse</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — HOME / EVENT LISTING
+══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">✦ Premium Floral Experiences</div>
+    <h1>Luxury Floral<br><em>Event Packages</em></h1>
+    <p>Transform your most precious moments into breathtaking floral experiences, crafted with artistry and delivered with elegance.</p>
+    <div class="search-wrap">
+      <span class="search-icon">✦</span>
+      <input type="text" id="searchInput" placeholder="Search event type…" oninput="filterEvents()" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>Our Event Packages</h2>
+    <span class="count" id="eventCount">7 packages</span>
+  </div>
+
+  <div class="event-grid" id="eventGrid"></div>
+
+  <div class="no-results" id="noResults" style="display:none">
+    <div class="nr-icon">🌸</div>
+    <h3>No packages found</h3>
+    <p>Try searching with a different event type.</p>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Petal & Grace</div>
+        <div class="footer-tagline">Luxury Floral Events</div>
+        <p class="footer-about">We craft extraordinary floral experiences for life's most cherished celebrations — from intimate gatherings to grand affairs, every petal placed with intention and love.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">📷</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#">Home</a>
+        <a href="#">Event Packages</a>
+        <a href="#">Gallery</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Events</h4>
+        <a href="#">Weddings</a>
+        <a href="#">Birthdays</a>
+        <a href="#">Engagements</a>
+        <a href="#">Baby Showers</a>
+        <a href="#">Corporate</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <a href="#">📍 123 Blossom Lane, NY</a>
+        <a href="#">📞 +1 (555) 234-5678</a>
+        <a href="#">✉ hello@petalandgrace.com</a>
+        <a href="#">🕐 Mon–Sat, 9am – 6pm</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <strong style="color:rgba(255,255,255,0.7)">Petal & Grace</strong> — Luxury Floral Event Packages. &copy; 2025. All rights reserved.
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — EVENT DETAIL
+══════════════════════════════════════════ -->
+<div id="page-detail" class="page">
+  <div class="detail-hero">
+    <img class="detail-hero-img" id="detailHeroImg" src="" alt="">
+    <div class="detail-hero-overlay"></div>
+    <div class="detail-hero-content">
+      <div class="detail-hero-badge" id="detailHeroBadge">Luxury Package</div>
+      <h1 id="detailHeroTitle">Event Title</h1>
+      <p id="detailHeroSub">Elegant subtitle goes here</p>
+    </div>
+  </div>
+
+  <div class="detail-wrap">
+    <button class="back-btn" onclick="showPage('home')">← Back to all packages</button>
+
+    <div class="detail-layout">
+      <!-- Left column -->
+      <div>
+        <!-- Description -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">About This Package</h2>
+          <p class="detail-desc" id="detailDesc"></p>
+        </div>
+
+        <!-- Gallery -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">Decoration Gallery</h2>
+          <div class="gallery-grid" id="detailGallery"></div>
+        </div>
+
+        <!-- Features -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">Package Features</h2>
+          <div class="features-grid" id="detailFeatures"></div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">Client Love</h2>
+          <div class="testi-grid" id="detailTestimonials"></div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">Frequently Asked</h2>
+          <div id="detailFAQ"></div>
+        </div>
+
+        <!-- Related -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">Related Events</h2>
+          <div class="related-grid" id="detailRelated"></div>
+        </div>
+      </div>
+
+      <!-- Right sidebar -->
+      <div>
+        <div class="booking-card">
+          <h3 id="bcTitle">Wedding Package</h3>
+          <div class="booking-price" id="bcPrice">$2,500 <span>starting from</span></div>
+          <div class="booking-avail" id="bcAvail">Available to Book</div>
+          <hr class="booking-divider">
+          <div class="booking-meta" id="bcMeta"></div>
+          <button class="btn btn-rose btn-lg btn-full" id="bookBtn" onclick="openModal()">Order This Package 🌸</button>
+          <p class="booking-note">Free consultation included · Setup & teardown service · Satisfaction guaranteed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Petal & Grace</div>
+        <div class="footer-tagline">Luxury Floral Events</div>
+        <p class="footer-about">We craft extraordinary floral experiences for life's most cherished celebrations.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">📷</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#">Home</a><a href="#">Packages</a><a href="#">Gallery</a><a href="#">About</a><a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Events</h4>
+        <a href="#">Weddings</a><a href="#">Birthdays</a><a href="#">Engagements</a><a href="#">Baby Showers</a><a href="#">Corporate</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">📍 123 Blossom Lane, NY</a>
+        <a href="#">📞 +1 (555) 234-5678</a>
+        <a href="#">✉ hello@petalandgrace.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><strong style="color:rgba(255,255,255,0.7)">Petal & Grace</strong> &copy; 2025. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL — BOOKING FORM
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div id="modalForm">
+      <div class="modal-header">
+        <h2>Book Your Package</h2>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-mid);margin-bottom:1.5rem;font-weight:300">Fill in your details and we'll get back to you within 24 hours to confirm your booking.</p>
+
+      <div class="form-row">
+        <div class="form-group" id="fg-name">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" id="bkName" placeholder="e.g. Sophia Williams">
+          <span class="error">Please enter your full name.</span>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group" id="fg-email">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="bkEmail" placeholder="you@example.com">
+          <span class="error">Enter a valid email.</span>
+        </div>
+        <div class="form-group" id="fg-phone">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" id="bkPhone" placeholder="+1 555 000 0000">
+          <span class="error">Enter a valid phone number.</span>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group" id="fg-date">
+          <label>Event Date <span class="req">*</span></label>
+          <input type="date" id="bkDate">
+          <span class="error">Please select a date.</span>
+        </div>
+        <div class="form-group" id="fg-loc">
+          <label>Event Location <span class="req">*</span></label>
+          <input type="text" id="bkLocation" placeholder="Venue name or address">
+          <span class="error">Please enter a location.</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea id="bkNotes" placeholder="Custom flower colors, themes, guest count, dietary needs for staff…"></textarea>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.75rem;margin-top:0.5rem">
+        <button class="btn btn-rose btn-lg" style="flex:1;justify-content:center" onclick="submitBooking()">Submit Booking ✓</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="success-icon">🌸</div>
+      <h3>Booking Received!</h3>
+      <p>Your booking request has been submitted successfully! Our team will reach out within 24 hours to confirm your luxury floral package.</p>
+      <button class="btn btn-rose" style="margin-top:1.5rem" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ SCROLL TO TOP ══════ -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+<script>
+/* ═══════════════════════════════════════════════
+   EVENT DATA
+═══════════════════════════════════════════════ */
+const events = [
+  {
+    id: 1,
+    name: "Wedding Events",
+    icon: "💍",
+    badge: "Most Popular",
+    short: "An ethereal celebration of love adorned with lush florals, sweeping arches, and romantic tablescapes.",
+    desc: "Our Wedding Floral Package is the pinnacle of romantic elegance — a complete sensory journey from the moment guests arrive to the final dance. We design immersive floral environments using premium garden roses, cascading pampas, and seasonal blooms woven into every detail. From a breathtaking ceremony arch to exquisitely styled reception tables, each arrangement is custom-crafted to reflect your unique love story. Our expert designers collaborate closely with you through multiple consultations, ensuring every petal embodies your vision. Setup begins 5 hours prior to the event, and our team handles all teardown, leaving you to cherish every memory.",
+    startingPrice: "$3,800",
+    priceNote: "starting from",
+    duration: "Full Day (10 hrs)",
+    teamSize: "6–8 Designers",
+    coverage: "Ceremony + Reception",
+    available: true,
+    img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80",
+      "https://images.unsplash.com/photo-1529636798458-92182e662485?w=600&q=80",
+      "https://images.unsplash.com/photo-1763553113332-800519753e40?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8d2VlZGluZyUyMGhhbGwlMjBhcnJhbmdlbWVudCUyMHdpdGglMjBmbG93ZXJzfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80",
+      "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=600&q=80"
+    ],
+    features: [
+      { title: "Ceremony Floral Arch", sub: "Custom-designed, full floral arch" },
+      { title: "Bridal Bouquet", sub: "Premium cascading bouquet" },
+      { title: "Table Centerpieces", sub: "Up to 20 reception tables" },
+      { title: "Aisle Petal Arrangements", sub: "Floral aisle décor & petals" },
+      { title: "Entrance Decoration", sub: "Grand floral entrance display" },
+      { title: "Bridesmaids' Bouquets", sub: "Coordinated bridal party florals" },
+      { title: "Cake Florals", sub: "Fresh blooms for cake décor" },
+      { title: "Professional Setup & Teardown", sub: "Full service, zero stress" }
+    ],
+    testimonials: [
+      { name: "Emma R.", initials: "ER", stars: 5, text: "Absolutely breathtaking. Our ceremony arch was beyond anything I could have imagined. Every guest was in tears.", event: "Wedding in Napa Valley" },
+      { name: "Sophia & James", initials: "SJ", stars: 5, text: "The team was professional, warm, and went above and beyond. The florals looked like something from a luxury magazine.", event: "Wedding in New York" },
+      { name: "Olivia T.", initials: "OT", stars: 5, text: "Worth every penny. They understood our vision perfectly and transformed the venue into a fairytale.", event: "Vineyard Wedding" }
+    ],
+    faqs: [
+      { q: "How early should I book a wedding package?", a: "We recommend booking at least 6–12 months in advance, especially for peak season dates (May–October). Popular weekends fill quickly." },
+      { q: "Can I customize the flower types and colors?", a: "Absolutely. Every package is fully customizable. We offer a complimentary design consultation where we finalize your color palette, flower preferences, and overall aesthetic." },
+      { q: "Do you travel to destination wedding venues?", a: "Yes! We serve venues within 150 miles. Additional travel fees may apply for events beyond our standard radius." },
+      { q: "What happens if flowers aren't in season?", a: "We source from global premium suppliers to ensure your preferred blooms are available year-round. Our team will also suggest beautiful seasonal alternatives if needed." }
+    ],
+    related: [2, 3, 7]
+  },
+  {
+    id: 2,
+    name: "Birthday Events",
+    icon: "🎂",
+    badge: "Celebrated",
+    short: "Vibrant, personality-filled floral celebrations that make birthdays truly unforgettable moments of joy.",
+    desc: "Make your birthday celebration an explosion of floral artistry and color. Our Birthday Package transforms any venue into a personalized blooming paradise — whether you envision a pastel-soft garden party, a bold and dramatic jewel-toned affair, or a whimsical floral fantasy. We create striking balloon and floral installations, statement cake tables, photo-worthy floral walls, and lush table arrangements. Each design is tailored to your personality and preferences, ensuring your birthday feels entirely unique. We handle everything from setup to cleanup, so you can focus on celebrating you.",
+    startingPrice: "$950",
+    priceNote: "starting from",
+    duration: "Half Day (5 hrs)",
+    teamSize: "2–4 Designers",
+    coverage: "Full Venue Styling",
+    available: true,
+    img: "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=1200&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1755704282977-340323fa52df?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YmlydGhkYXklMjBwYXJ0eSUyMGFycmFuZ2VtZW50JTIwd2l0aCUyMGZsb3dlcnN8ZW58MHx8MHx8fDA%3D",
+      "https://media.istockphoto.com/id/2034042466/photo/beautiful-table-decorated-for-15th-birthday.webp?a=1&b=1&s=612x612&w=0&k=20&c=RWQEFMfegIzBnC3Zw5LqerAyk3gMCXz_cDBLk_rkHCE=",
+      "https://media.istockphoto.com/id/2159204749/photo/arch-decorated-pink-white-balloons-text-happy-birthday-flowers-paper-decor-butterfly-birthday.webp?a=1&b=1&s=612x612&w=0&k=20&c=zzM7bqrIDOjaMZQA3L5a8J3T0SSgUdvTfcfAPYTtxTs=",
+      "https://images.unsplash.com/photo-1759433582439-3dbafbb0cb40?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzZ8fGJpcnRoZGF5JTIwcGFydHklMjBmbG93ZXIlMjBkaWNvcmF0aW9ufGVufDB8fDB8fHww",
+      "https://plus.unsplash.com/premium_photo-1673626580638-e38b40f2bff3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODV8fGJpcnRoZGF5JTIwcGFydHklMjBmbG93ZXIlMjBkaWNvcmF0aW9ufGVufDB8fDB8fHww"
+    ],
+    features: [
+      { title: "Floral Backdrop / Photo Wall", sub: "Stunning bloom wall for photos" },
+      { title: "Cake Table Arrangement", sub: "Statement floral cake display" },
+      { title: "Balloon & Floral Combo", sub: "Coordinated balloon clusters" },
+      { title: "Table Centerpieces", sub: "Up to 10 styled tables" },
+      { title: "Entrance Floral Arch", sub: "Welcoming floral entrance" },
+      { title: "Customized Theme Colors", sub: "Fully personalized palette" },
+      { title: "Chair Sash Decorations", sub: "Elegant seat styling" },
+      { title: "Professional Setup Service", sub: "Arrived & ready to celebrate" }
+    ],
+    testimonials: [
+      { name: "Aisha M.", initials: "AM", stars: 5, text: "My 30th birthday was absolutely magical. The floral wall alone made everyone stop and stare. 10/10!", event: "30th Birthday, Miami" },
+      { name: "Priya K.", initials: "PK", stars: 5, text: "I gave them a Pinterest board and they made it 10x better. The cake table was a work of art.", event: "Sweet 16, Atlanta" },
+      { name: "Diane W.", initials: "DW", stars: 5, text: "Every single guest complimented the décor. So worth it — the team was incredibly professional.", event: "50th Birthday, Chicago" }
+    ],
+    faqs: [
+      { q: "Can I request a specific theme or color palette?", a: "Yes! We work from your inspiration images, color preferences, and personal style to create a fully bespoke design." },
+      { q: "How far in advance should I book?", a: "We recommend 4–8 weeks for birthday packages. Rush bookings (under 2 weeks) may be available with a surcharge." },
+      { q: "Do you set up and clean up?", a: "Yes, our team handles complete setup and teardown. You simply arrive to a stunning space and leave without lifting a finger." },
+      { q: "Can I add on extra elements like candles or lighting?", a: "Absolutely. We offer add-on services including candle displays, fairy lights, and linen rentals." }
+    ],
+    related: [3, 4, 7]
+  },
+  {
+    id: 3,
+    name: "Engagement Events",
+    icon: "💎",
+    badge: "Romantic",
+    short: "Intimate, utterly romantic floral settings designed to make your proposal or engagement party unforgettable.",
+    desc: "Your engagement deserves a setting as beautiful as the moment itself. Our Engagement Package creates deeply romantic, intimate atmospheres — from secret garden-style petal pathways leading to a bloom-laden proposal spot, to elegant engagement party décor that announces your joy to loved ones in style. We specialize in surprise proposal staging, intimate dinner arrangements, and celebratory party setups. Using soft garden roses, delicate ranunculus, eucalyptus, and candlelight-complementing florals, we set a scene that feels like it was plucked from a romance novel.",
+    startingPrice: "$750",
+    priceNote: "starting from",
+    duration: "3–6 Hours",
+    teamSize: "2–3 Designers",
+    coverage: "Proposal or Party",
+    available: true,
+    img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1769230359465-815291dc92f4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGVuZ2FnZW1lbnQlMjBwYXJ0eSUyMGRlY29yYXRpb24lMjB3aXRoJTIwZmxvd2Vyc3xlbnwwfHwwfHx8MA%3D%3D",
+      "https://images.unsplash.com/photo-1717050337394-096def096d22?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2lsbCUyMHlvdSUyMG1hcnJ5JTIwbWV8ZW58MHx8MHx8fDA%3D",
+      "https://images.unsplash.com/photo-1763129636673-df7c37cf251d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHdpbGwlMjB5b3UlMjBtYXJyeSUyMG1lfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1731585542569-6d249934efd8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzB8fHdvdWxkJTIweW91JTIwbWFycnklMjBtZXxlbnwwfHwwfHx8MA%3D%3D",
+      "https://images.unsplash.com/photo-1687781817039-338f526d52a9?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d291bGQlMjB5b3UlMjBtYXJyeSUyMG1lfGVufDB8fDB8fHww"
+    ],
+    features: [
+      { title: "Proposal Staging Setup", sub: "Romantic petal arrangement" },
+      { title: "Floral Canopy / Arch", sub: "Dreamy bloom overhead structure" },
+      { title: "Rose Petal Pathway", sub: "Elegant petal trail" },
+      { title: "Candle & Floral Display", sub: "Warm, intimate ambiance" },
+      { title: "Bouquet for the Proposal", sub: "Premium fresh bouquet" },
+      { title: "Party Table Arrangements", sub: "Elegant dining table florals" },
+      { title: "Custom Floral Letters / Signs", sub: "Personalized blooming signage" },
+      { title: "Discreet Setup Service", sub: "Secret staging for surprises" }
+    ],
+    testimonials: [
+      { name: "Marcus T.", initials: "MT", stars: 5, text: "She said YES, and the setup was everything. Petal & Grace made it look like a movie. Absolutely incredible work.", event: "Rooftop Proposal, NYC" },
+      { name: "Leah & Chris", initials: "LC", stars: 5, text: "Our engagement party was stunning. Everyone kept asking who did the flowers — hands down the best decision we made.", event: "Engagement Party, LA" },
+      { name: "Nadia S.", initials: "NS", stars: 5, text: "The rose petal pathway to the arch gave me chills. Perfectly executed, utterly romantic.", event: "Garden Proposal" }
+    ],
+    faqs: [
+      { q: "Can you help with a surprise proposal setup?", a: "Yes! We specialize in discreet, coordinated surprise setups. We work with you on timing and logistics to ensure everything is perfect when the moment arrives." },
+      { q: "How long does the setup take?", a: "Proposal setups typically take 1–2 hours. Engagement party setups range from 2–4 hours depending on scale." },
+      { q: "Can I include a custom message in the florals?", a: "Absolutely — we can spell out names, dates, or phrases using floral letters or petal arrangements as part of your package." },
+      { q: "What if the weather changes for an outdoor setup?", a: "We monitor forecasts and have contingency plans. We can quickly adapt setups for indoor alternatives if needed." }
+    ],
+    related: [1, 7, 2]
+  },
+  {
+    id: 4,
+    name: "Baby Shower Events",
+    icon: "🌿",
+    badge: "Soft & Sweet",
+    short: "Tender, whimsical floral celebrations welcoming new life with dreamy pastel arrangements and gentle elegance.",
+    desc: "A new life deserves a celebration as gentle, pure, and beautiful as the little one arriving. Our Baby Shower Package wraps your venue in soft pastel florals, whimsical balloon arrangements, and dreamy cloud-like installations. We create magical welcome tables, delicate centerpieces, and enchanting dessert displays using soft whites, blush pinks, lavenders, and sage greens. Whether it's a sophisticated garden party aesthetic or a playful fairytale theme, we bring your vision to life with the utmost tenderness and attention to detail.",
+    startingPrice: "$780",
+    priceNote: "starting from",
+    duration: "4–5 Hours",
+    teamSize: "2–3 Designers",
+    coverage: "Full Venue Styling",
+    available: true,
+    img: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=1200&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1743437935763-3624f213d02f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YmFieSUyMHNob3dlciUyMGZsb3dlciUyMGRlY29yfGVufDB8fDB8fHww",
+      "https://media.istockphoto.com/id/2246800772/photo/gender-party-decorations-background-babyshower-celebrations-happy-day-for-parents.webp?a=1&b=1&s=612x612&w=0&k=20&c=TmbvyzSWY9o7ZhI6-CYYhhOSOieLcJozmo3rnXpjKMs=",
+      "https://images.unsplash.com/photo-1739358370015-13c1f0c4ec37?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cHJlZ25hbnQlMjB3b21lbiUyMGJhYnklMjBzaG93ZXIlMjBwYXJ0eSUyMHdpdGglMjBmbG93ZXJzfGVufDB8fDB8fHww",
+      "https://media.istockphoto.com/id/1466721051/photo/expectant-mother-at-gender-reveal-party.webp?a=1&b=1&s=612x612&w=0&k=20&c=-C-gXH-hv-p-XK5CkkLOocLh9PDSh4iEHL7xnUcYJr4=",
+      "https://images.unsplash.com/photo-1721222164883-42c4cdf7e7be?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fHByZWduYW50JTIwd29tZW4lMjBiYWJ5JTIwc2hvd2VyJTIwcGFydHklMjB3aXRoJTIwZmxvd2Vyc3xlbnwwfHwwfHx8MA%3D%3D"
+    ],
+    features: [
+      { title: "Welcome Table Florals", sub: "Dreamy entrance display" },
+      { title: "Balloon Cloud Installations", sub: "Whimsical balloon clusters" },
+      { title: "Dessert Table Arrangement", sub: "Sweet floral table styling" },
+      { title: "Pastel Centerpieces", sub: "Soft blooms for each table" },
+      { title: "Flower Crown for Mama", sub: "Handcrafted fresh crown" },
+      { title: "Name / Initial Floral Display", sub: "Baby's name in blooms" },
+      { title: "Chair & Linen Styling", sub: "Elegant seat arrangements" },
+      { title: "Full Setup & Cleanup", sub: "Hassle-free experience" }
+    ],
+    testimonials: [
+      { name: "Grace L.", initials: "GL", stars: 5, text: "My baby shower looked like something straight out of a styled shoot. Every detail was perfect and so delicate.", event: "Baby Shower, Dallas" },
+      { name: "Amanda P.", initials: "AP", stars: 5, text: "The flower crown they made me was gorgeous. I felt like a queen! The whole setup was just dreamy.", event: "Garden Baby Shower" },
+      { name: "Rachel M.", initials: "RM", stars: 5, text: "Even the moms who had seen many showers were blown away. Pure elegance from start to finish.", event: "Baby Shower, Seattle" }
+    ],
+    faqs: [
+      { q: "Do you offer gender reveal floral setups?", a: "Yes! We offer specialized gender reveal packages with pink/blue blooms or a surprise color reveal element built into the floral design." },
+      { q: "Can we customize the color palette?", a: "Absolutely. We work within any color scheme — classic pink/blue, neutrals, botanicals, or fully custom palettes." },
+      { q: "Do you provide the flower crown for the mother-to-be?", a: "Yes, a handcrafted fresh flower crown for the mama is included as a signature element of this package." },
+      { q: "How early should we book?", a: "4–6 weeks in advance is ideal to secure your preferred date and allow time for design planning." }
+    ],
+    related: [2, 5, 7]
+  },
+  {
+    id: 5,
+    name: "Graduation Events",
+    icon: "🎓",
+    badge: "Achievement",
+    short: "Celebratory floral designs that honor academic milestones with vibrant, proud, and joyous arrangements.",
+    desc: "A graduation marks the beginning of something extraordinary, and your celebration should match the magnitude of the achievement. Our Graduation Package creates vibrant, proud floral environments that radiate joy and accomplishment. We incorporate school colors, achievement themes, and personalized touches into every arrangement. From bold statement floral backdrops perfect for photos to festive table designs and celebratory entrance arches, we design spaces that feel both proud and celebratory — honoring how hard you've worked to reach this milestone.",
+    startingPrice: "$620",
+    priceNote: "starting from",
+    duration: "3–5 Hours",
+    teamSize: "2–3 Designers",
+    coverage: "Party Venue",
+    available: true,
+    img: "https://plus.unsplash.com/premium_photo-1664392423146-731bf7c82902?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8c2Nob29sJTIwZ3JhZHVhdGlvbiUyMGNlcmVtb255JTIwZGVjb3JhdGlvbiUyMHdpdGglMjBmbG93ZXJzfGVufDB8fDB8fHww",
+    gallery: [
+      "https://images.unsplash.com/photo-1599943821034-8cb5c7526922?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z3JhZHVhdGlvbiUyMGNlcmVtb255JTIwZGVjb3JhdGlvbiUyMHdpdGglMjBmbG93ZXJzfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1705318076825-cb145b903dbe?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGdyYWR1YXRpb24lMjBjZXJlbW9ueSUyMGRlY29yYXRpb24lMjB3aXRoJTIwZmxvd2Vyc3xlbnwwfHwwfHx8MA%3D%3D",
+      "https://images.unsplash.com/photo-1733458166463-453e313e0e1c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGdyYWR1YXRpb24lMjBib3F1ZXRzfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1718960757629-255334117e2c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Z3JhZHVhdGlvbiUyMGJvcXVldHN8ZW58MHx8MHx8fDA%3D",
+      "https://media.istockphoto.com/id/2155278378/photo/graduation-party-decor.webp?a=1&b=1&s=612x612&w=0&k=20&c=HXfnE2K92u-iTxswl2sNKuAonhKEVebuJYfmuh2bigc="
+    ],
+    features: [
+      { title: "Floral Photo Backdrop", sub: "Stunning bloom wall for pics" },
+      { title: "Graduation Cap Florals", sub: "Themed decoration elements" },
+      { title: "School Color Arrangements", sub: "Customized palette blooms" },
+      { title: "Table Centerpieces", sub: "Festive dining arrangements" },
+      { title: "Entrance Balloon & Floral Arc", sub: "Grand celebratory entrance" },
+      { title: "Personalized Floral Corsage", sub: "Keepsake for the graduate" },
+      { title: "Dessert Table Styling", sub: "Coordinated sweet display" },
+      { title: "Setup & Teardown", sub: "Complete service included" }
+    ],
+    testimonials: [
+      { name: "Jordan A.", initials: "JA", stars: 5, text: "My graduation party looked like a professional event. Everyone was so impressed — my parents couldn't stop smiling!", event: "College Graduation, Boston" },
+      { name: "Tara N.", initials: "TN", stars: 5, text: "They matched my school colors perfectly and the photo wall was incredible. Best decision for my party.", event: "High School Grad, Phoenix" },
+      { name: "Kevin S.", initials: "KS", stars: 5, text: "The team was efficient and the results were stunning. Made my milestone feel truly special.", event: "MBA Graduation, Chicago" }
+    ],
+    faqs: [
+      { q: "Can you incorporate our school colors?", a: "Absolutely! We source blooms in your school's specific colors and design all arrangements around that palette." },
+      { q: "Do you make graduation corsages?", a: "Yes, a personalized floral corsage or boutonnière for the graduate is included in the standard package." },
+      { q: "Can this package work for a home party?", a: "Yes! We design for homes, restaurants, event halls, and outdoor spaces alike." },
+      { q: "How many guests does the package accommodate?", a: "Standard packages cover parties of up to 50 guests. Larger events can be scaled up with a custom quote." }
+    ],
+    related: [2, 4, 6]
+  },
+  {
+    id: 6,
+    name: "Corporate Events",
+    icon: "🏢",
+    badge: "Professional",
+    short: "Sophisticated, brand-aligned floral designs that elevate corporate environments with refined botanical elegance.",
+    desc: "First impressions matter, and premium florals communicate excellence before a single word is spoken. Our Corporate Events Package creates polished, brand-aligned floral environments for conferences, product launches, gala dinners, award ceremonies, and office events. We work with your brand color guidelines and event theme to design architecturally refined floral installations, elegant reception arrangements, and stunning stage décor. Our corporate packages prioritize clean lines, sophisticated palettes, and logistical precision — delivering on time, every time, to the highest professional standard.",
+    startingPrice: "$1,400",
+    priceNote: "starting from",
+    duration: "Flexible (4–12 hrs)",
+    teamSize: "4–6 Designers",
+    coverage: "Full Venue",
+    available: true,
+    img: "https://plus.unsplash.com/premium_photo-1664474653221-8412b8dfca3e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y29ycG9yYXRlJTIwZXZlbnR8ZW58MHx8MHx8fDA%3D",
+    gallery: [
+      "https://images.unsplash.com/photo-1768508951405-10e83c4a2872?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bWVldGluZyUyMGhhbGwlMjBpbWFnZXMlMjB3aXRoJTIwZGVjb3JhdGlvbnN8ZW58MHx8MHx8fDA%3D",
+      "https://images.unsplash.com/photo-1768851142332-75f3d1b47452?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fG1lZXRpbmclMjBoYWxsJTIwaW1hZ2VzJTIwd2l0aCUyMGRlY29yYXRpb25zfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1763553113332-800519753e40?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bWVldGluZyUyMGhhbGwlMjBpbWFnZXMlMjB3aXRoJTIwZmxvd2Vyc3xlbnwwfHwwfHx8MA%3D%3D",
+      "https://plus.unsplash.com/premium_photo-1673626577922-1b3f9771fc3f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fG1lZXRpbmclMjBoYWxsJTIwaW1hZ2VzJTIwd2l0aCUyMGZsb3dlcnN8ZW58MHx8MHx8fDA%3D",
+      "https://media.istockphoto.com/id/2263627847/photo/festive-dining-event-with-red-lighting-and-decorations.webp?a=1&b=1&s=612x612&w=0&k=20&c=edq0QHTpHo63Zt7oxovBzWSTb2cp-treV5Dd9bpRXI0="
+    ],
+    features: [
+      { title: "Stage & Podium Arrangements", sub: "Executive-level staging" },
+      { title: "Reception Table Florals", sub: "Elegant conference displays" },
+      { title: "Brand Color Integration", sub: "Blooms matched to brand identity" },
+      { title: "Entrance Installations", sub: "Grand welcoming display" },
+      { title: "Gala Dinner Centerpieces", sub: "Luxury dining arrangements" },
+      { title: "Award Stage Decoration", sub: "Premium ceremony staging" },
+      { title: "Photo Op Floral Wall", sub: "Professional backdrop" },
+      { title: "Dedicated Event Coordinator", sub: "On-site floral manager" }
+    ],
+    testimonials: [
+      { name: "David H., CEO", initials: "DH", stars: 5, text: "Our product launch looked extraordinary. The florals elevated the entire atmosphere — clients were genuinely impressed.", event: "Product Launch, San Francisco" },
+      { name: "Patricia L.", initials: "PL", stars: 5, text: "Professional, on-time, and breathtaking. Our annual gala was the best yet, largely thanks to Petal & Grace.", event: "Corporate Gala, New York" },
+      { name: "Marcus B.", initials: "MB", stars: 5, text: "The team worked seamlessly with our event planner. Zero stress, maximum impact. Highly recommend.", event: "Awards Ceremony, Dallas" }
+    ],
+    faqs: [
+      { q: "Can you match our brand colors exactly?", a: "Yes. We work from brand guidelines and source flowers in precise hues, or use creative floral combinations to achieve your brand palette." },
+      { q: "Do you offer recurring contracts for regular office events?", a: "Yes! We offer quarterly and monthly corporate floral contracts at preferred rates for businesses with regular event needs." },
+      { q: "How do you handle large-scale multi-day events?", a: "We assign a dedicated event coordinator to manage all logistics, with daily refresh options for multi-day conferences or exhibitions." },
+      { q: "Can you work with our existing event planner?", a: "Absolutely. We collaborate seamlessly with event planners, venues, and caterers to ensure a unified, cohesive experience." }
+    ],
+    related: [1, 7, 5]
+  },
+  {
+    id: 7,
+    name: "Anniversary Events",
+    icon: "❤️",
+    badge: "Timeless",
+    short: "Romantic, deeply personal floral experiences that celebrate enduring love and cherished milestones.",
+    desc: "Anniversaries are a celebration of endurance, love, and the beautiful life two people have built together. Our Anniversary Package creates deeply personal, romantically charged floral environments that honor the specific milestone — whether it's a first anniversary dinner or a golden 50th celebration. We incorporate meaningful elements such as the couple's original wedding flowers, beloved blooms, or colors from their special day. From intimate candlelit dinners styled with cascading florals to grand vow renewal ceremonies, every detail is crafted to move hearts and create new memories.",
+    startingPrice: "$880",
+    priceNote: "starting from",
+    duration: "3–8 Hours",
+    teamSize: "2–4 Designers",
+    coverage: "Dinner or Ceremony",
+    available: true,
+    img: "https://images.unsplash.com/photo-1607950912557-31d17a9b6127?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzR8fGFubml2ZXJzYXJ5JTIwZGlubmVyJTIwZGVjb3IlMjB3aXRoJTIwZmxvd2Vyc3xlbnwwfHwwfHx8MA%3D%3D",
+    gallery: [
+      "https://plus.unsplash.com/premium_photo-1673897930746-864161dcb897?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YW5uaXZlcnNhcnklMjBwYXJ0eSUyMGRlY29yJTIwd2l0aCUyMGZsb3dlcnN8ZW58MHx8MHx8fDA%3D",
+      "https://plus.unsplash.com/premium_photo-1674759743145-02a7c98455a3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YW5uaXZlcnNhcnklMjBkaW5uZXIlMjBkZWNvciUyMHdpdGglMjBmbG93ZXJzfGVufDB8fDB8fHww0",
+      "https://plus.unsplash.com/premium_photo-1674235768629-ad5011d65812?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGFubml2ZXJzYXJ5JTIwZGlubmVyJTIwZGVjb3IlMjB3aXRoJTIwZmxvd2Vyc3xlbnwwfHwwfHx8MA%3D%3D",
+      "https://plus.unsplash.com/premium_photo-1674759920231-0d23cab056ed?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGFubml2ZXJzYXJ5JTIwZGlubmVyJTIwZGVjb3IlMjB3aXRoJTIwZmxvd2Vyc3xlbnwwfHwwfHx8MA%3D%3D",
+      "https://plus.unsplash.com/premium_photo-1674759668987-b6dfb30ab869?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzN8fGFubml2ZXJzYXJ5JTIwZGlubmVyJTIwZGVjb3IlMjB3aXRoJTIwZmxvd2Vyc3xlbnwwfHwwfHx8MA%3D%3D"
+    ],
+    features: [
+      { title: "Romantic Table Setting", sub: "Intimate floral dining setup" },
+      { title: "Milestone Number in Florals", sub: "Anniversary year in blooms" },
+      { title: "Personalized Bouquet", sub: "Recreating wedding flowers" },
+      { title: "Candle & Bloom Display", sub: "Warm, intimate ambiance" },
+      { title: "Floral Arch for Vow Renewal", sub: "Ceremony staging option" },
+      { title: "Petal Pathway", sub: "Romantic entrance trail" },
+      { title: "Champagne & Floral Styling", sub: "Luxury toast setup" },
+      { title: "Custom Message in Florals", sub: "Personal words in blooms" }
+    ],
+    testimonials: [
+      { name: "Robert & Helen", initials: "RH", stars: 5, text: "Our 25th anniversary dinner was more romantic than our wedding night. Every single detail was perfect.", event: "Silver Anniversary, Napa" },
+      { name: "James L.", initials: "JL", stars: 5, text: "They recreated my wife's original bridal bouquet. She cried happy tears. I can't recommend them enough.", event: "10th Anniversary, Boston" },
+      { name: "Diana C.", initials: "DC", stars: 5, text: "The floral arch for our vow renewal was absolutely stunning. Our guests were in awe the entire evening.", event: "Vow Renewal, Hawaii" }
+    ],
+    faqs: [
+      { q: "Can you recreate our original wedding flowers?", a: "We love doing this! Share photos of your original wedding florals and we'll recreate them as faithfully as possible using available seasonal blooms." },
+      { q: "Do you offer just a dinner setup without a full event?", a: "Yes, our intimate anniversary dinner styling starts at a lower price point for private romantic dinners at home or in restaurants." },
+      { q: "Can you incorporate a vow renewal ceremony?", a: "Absolutely. We offer full vow renewal staging as an add-on or as a standalone package, including an arch, aisle décor, and ceremony flowers." },
+      { q: "What's a meaningful addition I could include?", a: "Many couples love adding a bloom display with their anniversary number, a custom floral message, or a recreation of the groom's boutonnière." }
+    ],
+    related: [1, 3, 2]
+  }
+];
+
+/* ═══════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════ */
+let currentEvent = null;
+
+/* ═══════════════════════════════════════════════
+   PAGE NAVIGATION
+═══════════════════════════════════════════════ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) { pg.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER CARDS
+═══════════════════════════════════════════════ */
+function renderCards(list) {
+  const grid = document.getElementById('eventGrid');
+  const noRes = document.getElementById('noResults');
+  const cnt = document.getElementById('eventCount');
+
+  if (!list.length) {
+    grid.innerHTML = '';
+    noRes.style.display = 'block';
+    cnt.textContent = '0 packages';
+    return;
+  }
+  noRes.style.display = 'none';
+  cnt.textContent = list.length + (list.length === 1 ? ' package' : ' packages');
+
+  grid.innerHTML = list.map(ev => `
+    <div class="event-card" onclick="openDetail(${ev.id})">
+      <div class="card-img">
+        <img src="${ev.img}" alt="${ev.name}" loading="lazy">
+        <div class="card-badge">${ev.badge}</div>
+        <div class="card-icon">${ev.icon}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${ev.name}</div>
+        <div class="card-desc">${ev.short}</div>
+        <div class="card-footer">
+          <div class="card-price">${ev.startingPrice} <span>/ package</span></div>
+          <button class="btn btn-rose" onclick="event.stopPropagation();openDetail(${ev.id})">View Details →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   SEARCH FILTER
+═══════════════════════════════════════════════ */
+function filterEvents() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!q) { renderCards(events); return; }
+  const filtered = events.filter(ev =>
+    ev.name.toLowerCase().includes(q) || ev.short.toLowerCase().includes(q)
+  );
+  renderCards(filtered);
+}
+
+/* ═══════════════════════════════════════════════
+   OPEN DETAIL
+═══════════════════════════════════════════════ */
+function openDetail(id) {
+  currentEvent = events.find(ev => ev.id === id);
+  if (!currentEvent) return;
+  const ev = currentEvent;
+
+  // Hero
+  document.getElementById('detailHeroImg').src = ev.img;
+  document.getElementById('detailHeroImg').alt = ev.name;
+  document.getElementById('detailHeroBadge').textContent = ev.badge + ' · ' + ev.icon;
+  document.getElementById('detailHeroTitle').textContent = 'Luxury ' + ev.name + ' Floral Decorations';
+  document.getElementById('detailHeroSub').textContent = 'Premium floral experiences crafted with artistry and elegance';
+
+  // Description
+  document.getElementById('detailDesc').textContent = ev.desc;
+
+  // Gallery
+  const gImgs = ev.gallery;
+  document.getElementById('detailGallery').innerHTML = gImgs.map((src, i) => `
+    <div class="gallery-item" style="${i === 0 ? '' : ''}">
+      <img src="${src}" alt="Gallery ${i+1}" loading="lazy">
+    </div>
+  `).join('');
+
+  // Features
+  document.getElementById('detailFeatures').innerHTML = ev.features.map(f => `
+    <div class="feature-item">
+      <div class="feature-check">✓</div>
+      <div class="feature-text">
+        <div class="ft">${f.title}</div>
+        <div class="fs">${f.sub}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Testimonials
+  document.getElementById('detailTestimonials').innerHTML = ev.testimonials.map(t => `
+    <div class="testi-card">
+      <div class="testi-stars">${'★'.repeat(t.stars)}</div>
+      <div class="testi-text">"${t.text}"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">${t.initials}</div>
+        <div>
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-event">${t.event}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // FAQ
+  document.getElementById('detailFAQ').innerHTML = ev.faqs.map((f, i) => `
+    <div class="faq-item" id="faq-${i}">
+      <button class="faq-q" onclick="toggleFAQ(${i})">
+        <span>${f.q}</span>
+        <span class="faq-arrow">▾</span>
+      </button>
+      <div class="faq-a"><p>${f.a}</p></div>
+    </div>
+  `).join('');
+
+  // Related
+  const related = ev.related.map(rid => events.find(e => e.id === rid)).filter(Boolean);
+  document.getElementById('detailRelated').innerHTML = related.map(r => `
+    <div class="related-card" onclick="openDetail(${r.id})">
+      <div class="related-img"><img src="${r.img}" alt="${r.name}" loading="lazy"></div>
+      <div class="related-body">
+        <div class="related-name">${r.name}</div>
+        <div class="related-price">${r.startingPrice}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Booking sidebar
+  document.getElementById('bcTitle').textContent = ev.name;
+  document.getElementById('bcPrice').innerHTML = ev.startingPrice + ' <span>' + ev.priceNote + '</span>';
+  const avEl = document.getElementById('bcAvail');
+  avEl.textContent = ev.available ? 'Available to Book' : 'Fully Booked';
+  avEl.className = 'booking-avail' + (ev.available ? '' : ' full');
+  document.getElementById('bcMeta').innerHTML = `
+    <div class="booking-meta-item"><span class="bml">Duration</span><span class="bmv">${ev.duration}</span></div>
+    <div class="booking-meta-item"><span class="bml">Team Size</span><span class="bmv">${ev.teamSize}</span></div>
+    <div class="booking-meta-item"><span class="bml">Coverage</span><span class="bmv">${ev.coverage}</span></div>
+    <div class="booking-meta-item"><span class="bml">Consultation</span><span class="bmv">Free & Included</span></div>
+  `;
+  const bookBtn = document.getElementById('bookBtn');
+  bookBtn.disabled = !ev.available;
+  bookBtn.textContent = ev.available ? 'Order This Package 🌸' : 'Currently Unavailable';
+  bookBtn.style.opacity = ev.available ? '1' : '0.5';
+
+  showPage('detail');
+}
+
+/* ═══════════════════════════════════════════════
+   FAQ ACCORDION
+═══════════════════════════════════════════════ */
+function toggleFAQ(index) {
+  const item = document.getElementById('faq-' + index);
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+/* ═══════════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════════ */
+function openModal() {
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('modalForm').style.display = 'block';
+  document.getElementById('successMsg').classList.remove('show');
+  document.body.style.overflow = 'hidden';
+  // Set min date
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('bkDate').min = today;
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  // Reset form after close
+  setTimeout(() => {
+    ['bkName','bkEmail','bkPhone','bkDate','bkLocation','bkNotes'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.querySelectorAll('.form-group.has-error').forEach(el => el.classList.remove('has-error'));
+    document.getElementById('modalForm').style.display = 'block';
+    document.getElementById('successMsg').classList.remove('show');
+  }, 400);
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+/* ═══════════════════════════════════════════════
+   VALIDATION
+═══════════════════════════════════════════════ */
+function validateField(fieldId, groupId, test) {
+  const val = document.getElementById(fieldId).value.trim();
+  const grp = document.getElementById(groupId);
+  const ok = test(val);
+  grp.classList.toggle('has-error', !ok);
+  return ok;
+}
+const notEmpty = v => v.length > 0;
+const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const validPhone = v => v.replace(/\D/g,'').length >= 7;
+
+/* ═══════════════════════════════════════════════
+   SUBMIT BOOKING
+═══════════════════════════════════════════════ */
+function submitBooking() {
+  const n  = validateField('bkName',     'fg-name',  notEmpty);
+  const em = validateField('bkEmail',    'fg-email', validEmail);
+  const ph = validateField('bkPhone',    'fg-phone', validPhone);
+  const dt = validateField('bkDate',     'fg-date',  notEmpty);
+  const lc = validateField('bkLocation', 'fg-loc',   notEmpty);
+
+  if (!n || !em || !ph || !dt || !lc) {
+    document.querySelector('#modalOverlay .has-error input')?.focus();
+    return;
+  }
+
+  document.getElementById('modalForm').style.display = 'none';
+  document.getElementById('successMsg').classList.add('show');
+}
+
+/* ═══════════════════════════════════════════════
+   MOBILE MENU
+═══════════════════════════════════════════════ */
+function toggleMenu() {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  btn.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLL TO TOP
+═══════════════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('visible', window.scrollY > 400);
+});
+
+/* ═══════════════════════════════════════════════
+   FADE IN ON SCROLL
+═══════════════════════════════════════════════ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+function observeItems() {
+  document.querySelectorAll('.event-card, .feature-item, .testi-card, .related-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════ */
+renderCards(events);
+setTimeout(observeItems, 100);
+</script>
+</body>
+</html>

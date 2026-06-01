@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews — Bloom & Petal | Luxury Floral Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rose:      #C8526B;
+  --rose-lt:   #F7E8EC;
+  --rose-dk:   #8B2D41;
+  --blush:     #F2D4DA;
+  --sage:      #7A9E7E;
+  --sage-lt:   #EAF2EB;
+  --sage-dk:   #3E6642;
+  --cream:     #FDF8F0;
+  --warm:      #F5EDD8;
+  --gold:      #C9A96E;
+  --gold-lt:   #F5EED8;
+  --text:      #2A1A1F;
+  --text-mid:  #6B4A52;
+  --text-lt:   #A8828C;
+  --border:    rgba(200,82,107,0.15);
+  --white:     #FFFFFF;
+  --shadow:    0 4px 24px rgba(42,26,31,0.08);
+  --shadow-lg: 0 12px 48px rgba(42,26,31,0.14);
+  --shadow-xl: 0 24px 72px rgba(42,26,31,0.18);
+  --radius:    16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --ff-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --ff-heading: 'Playfair Display', Georgia, serif;
+  --ff-body:    'Jost', sans-serif;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--cream); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+img { display: block; width: 100%; }
+button, a { cursor: pointer; font-family: var(--ff-body); }
+
+/* ─── Scroll-to-Top ─── */
+.scroll-top {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--rose); color: white; border: none; font-size: 1.2rem;
+  box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.scroll-top.visible { opacity: 1; pointer-events: all; }
+.scroll-top:hover { transform: translateY(-4px); background: var(--rose-dk); }
+
+/* ─── Navbar ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(253,248,240,0.88);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 clamp(1rem, 5vw, 3rem);
+  display: flex; align-items: center; justify-content: space-between;
+  height: 76px; transition: background var(--transition), box-shadow var(--transition);
+}
+nav.scrolled { background: rgba(253,248,240,0.97); box-shadow: var(--shadow); }
+.nav-brand-wrap { display: flex; flex-direction: column; cursor: pointer; text-decoration: none; }
+.nav-brand { font-family: var(--ff-display); font-size: 1.65rem; color: var(--rose-dk); font-style: italic; line-height: 1; }
+.nav-brand span { color: var(--sage); font-style: normal; }
+.nav-tagline { font-size: 0.65rem; color: var(--text-lt); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 3px; }
+.nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--text-mid); font-size: 0.875rem; font-weight: 500;
+  padding: 0.5rem 0.9rem; border-radius: 50px;
+  transition: color var(--transition), background var(--transition); position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0.3rem; left: 50%; transform: translateX(-50%);
+  width: 0; height: 1.5px; background: var(--rose); transition: width var(--transition); border-radius: 2px;
+}
+.nav-links a:hover { color: var(--rose); }
+.nav-links a:hover::after { width: 60%; }
+.nav-links a.active { color: var(--rose-dk); }
+.nav-links a.active::after { width: 60%; }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.6rem 1.4rem; border-radius: 50px;
+  background: var(--rose); color: white;
+  font-size: 0.875rem; font-weight: 500; text-decoration: none;
+  border: none; transition: all var(--transition);
+  box-shadow: 0 4px 16px rgba(200,82,107,0.3);
+}
+.nav-cta:hover { background: var(--rose-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,82,107,0.35); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 0.5rem; cursor: pointer; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--rose-dk); border-radius: 2px; transition: all var(--transition); }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-nav {
+  display: none; position: fixed; top: 76px; left: 0; right: 0; z-index: 99;
+  background: rgba(253,248,240,0.98); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem clamp(1rem,5vw,3rem) 2rem;
+  flex-direction: column; gap: 0.5rem; box-shadow: var(--shadow-lg);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a { text-decoration: none; color: var(--text-mid); font-size: 1rem; font-weight: 500; padding: 0.75rem 1rem; border-radius: var(--radius-sm); transition: all var(--transition); }
+.mobile-nav a:hover { background: var(--rose-lt); color: var(--rose-dk); }
+.mobile-nav .nav-cta { margin-top: 0.5rem; justify-content: center; }
+@media (max-width: 850px) { .nav-links, .nav-right .nav-cta { display: none; } .hamburger { display: flex; } }
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.7rem 1.5rem; border-radius: 50px;
+  font-size: 0.9rem; font-weight: 500; border: none;
+  text-decoration: none; transition: all var(--transition);
+  cursor: pointer; font-family: var(--ff-body);
+}
+.btn-rose { background: var(--rose); color: white; box-shadow: 0 4px 16px rgba(200,82,107,0.3); }
+.btn-rose:hover { background: var(--rose-dk); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,82,107,0.38); }
+.btn-outline { background: transparent; color: var(--rose); border: 1.5px solid var(--rose); }
+.btn-outline:hover { background: var(--rose); color: white; transform: translateY(-2px); }
+.btn-lg { padding: 0.9rem 2.2rem; font-size: 1rem; }
+
+/* ─── Fade Animations ─── */
+.fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1); }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up-delay-1 { transition-delay: 0.15s; }
+.fade-up-delay-2 { transition-delay: 0.3s; }
+.fade-up-delay-3 { transition-delay: 0.45s; }
+.fade-up-delay-4 { transition-delay: 0.6s; }
+
+/* ─── Floating petals ─── */
+.petal-float { position: absolute; pointer-events: none; animation: floatPetal 8s ease-in-out infinite; opacity: 0.07; }
+.petal-float:nth-child(1) { top: 10%; right: 6%; font-size: clamp(4rem,8vw,9rem); animation-delay: 0s; }
+.petal-float:nth-child(2) { bottom: 12%; left: 4%; font-size: clamp(2rem,5vw,6rem); animation-delay: 3s; opacity: 0.06; }
+.petal-float:nth-child(3) { top: 35%; left: 1%; font-size: clamp(2rem,4vw,5rem); animation-delay: 1.5s; opacity: 0.05; }
+@keyframes floatPetal { 0%,100%{transform:translateY(0) rotate(0deg);} 33%{transform:translateY(-18px) rotate(5deg);} 66%{transform:translateY(-8px) rotate(-3deg);} }
+
+/* ─── Page Hero ─── */
+.page-hero {
+  padding-top: 76px;
+  background: linear-gradient(150deg, #FDF0F4 0%, var(--warm) 50%, #EFF5F0 100%);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 420px; text-align: center;
+}
+.page-hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 600px 400px at 75% 50%, rgba(200,82,107,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 15% 60%, rgba(122,158,126,0.09) 0%, transparent 70%);
+}
+.page-hero-inner { position: relative; z-index: 1; padding: clamp(3rem,6vw,5rem) clamp(1rem,5vw,3rem); }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--rose); background: var(--rose-lt); padding: 0.4rem 1rem; border-radius: 50px;
+  margin-bottom: 1.5rem; border: 1px solid rgba(200,82,107,0.2);
+}
+.page-hero h1 { font-family: var(--ff-display); font-size: clamp(3rem,7vw,5.5rem); font-weight: 600; line-height: 1.1; color: var(--text); margin-bottom: 1rem; }
+.page-hero h1 em { color: var(--rose-dk); font-style: italic; }
+.page-hero p { font-size: 1.05rem; color: var(--text-mid); max-width: 540px; margin: 0 auto; line-height: 1.8; }
+
+/* ─── Section ─── */
+section { padding: clamp(4rem,8vw,7rem) clamp(1rem,5vw,3rem); }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--rose); background: var(--rose-lt); padding: 0.4rem 1rem; border-radius: 50px;
+  margin-bottom: 1.25rem; border: 1px solid rgba(200,82,107,0.2);
+}
+.section-title { font-family: var(--ff-display); font-size: clamp(2rem,4.5vw,3.5rem); font-weight: 600; line-height: 1.15; color: var(--text); margin-bottom: 1rem; }
+.section-title em { color: var(--rose-dk); font-style: italic; }
+.section-title .green-em { color: var(--sage-dk); font-style: italic; }
+
+/* ─── Score Summary ─── */
+.score-summary {
+  background: white; border-radius: var(--radius-lg); padding: clamp(2rem,4vw,3.5rem);
+  box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+  display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center;
+  margin-bottom: 4rem;
+}
+@media (max-width: 640px) { .score-summary { grid-template-columns: 1fr; gap: 2rem; text-align: center; } }
+.score-big { text-align: center; }
+.score-num { font-family: var(--ff-display); font-size: clamp(4.5rem,10vw,6.5rem); font-weight: 600; color: var(--rose-dk); line-height: 1; }
+.score-stars { font-size: 1.5rem; letter-spacing: 3px; color: var(--gold); margin: 0.25rem 0; }
+.score-lbl { font-size: 0.8rem; color: var(--text-lt); text-transform: uppercase; letter-spacing: 0.1em; }
+
+.score-bars { flex: 1; }
+.score-bar-row { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.7rem; }
+.score-bar-row:last-child { margin-bottom: 0; }
+.bar-label { font-size: 0.82rem; color: var(--text-mid); white-space: nowrap; width: 40px; text-align: right; }
+.bar-track { flex: 1; height: 8px; background: var(--rose-lt); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(to right, var(--rose), var(--rose-dk)); border-radius: 4px; transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(0.4,0,0.2,1); }
+.bar-fill.animate { transform: scaleX(1); }
+.bar-count { font-size: 0.78rem; color: var(--text-lt); width: 28px; }
+
+.score-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.score-meta-item { font-size: 0.82rem; color: var(--text-mid); display: flex; align-items: center; gap: 0.35rem; }
+.score-meta-item span { font-weight: 600; color: var(--text); }
+
+/* ─── Customer Review Form ─── */
+.write-review-container {
+  background: white; border-radius: var(--radius-lg); padding: clamp(2rem, 4vw, 3rem);
+  box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+  margin-bottom: 4rem;
+}
+.form-title { font-family: var(--ff-display); font-size: 1.8rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
+.form-subtitle { font-size: 0.9rem; color: var(--text-mid); margin-bottom: 2rem; }
+.review-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 768px) { .review-form { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group.full-width { grid-column: 1 / -1; }
+.form-group label { font-size: 0.85rem; font-weight: 500; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.05em; }
+.form-group input, .form-group select, .form-group textarea {
+  font-family: var(--ff-body); font-size: 0.95rem; color: var(--text);
+  padding: 0.85rem 1.2rem; background: var(--cream); border: 1px solid rgba(200,82,107,0.15);
+  border-radius: var(--radius-sm); transition: all var(--transition); outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--rose); background: white; box-shadow: 0 0 0 3px rgba(200,82,107,0.1);
+}
+.star-rating-widget { display: flex; gap: 0.35rem; font-size: 1.8rem; color: rgba(42,26,31,0.15); cursor: pointer; align-items: center; }
+.star-rating-widget span { transition: color 0.15s ease; }
+.star-rating-widget span:hover, .star-rating-widget span.selected { color: var(--gold); }
+
+/* ─── Filter Tabs ─── */
+.filter-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.filter-tab {
+  padding: 0.55rem 1.2rem; border-radius: 50px; font-size: 0.83rem; font-weight: 500;
+  border: 1.5px solid var(--blush); background: white; color: var(--text-mid);
+  cursor: pointer; transition: all var(--transition);
+}
+.filter-tab:hover { border-color: var(--rose); color: var(--rose); }
+.filter-tab.active { background: var(--rose); color: white; border-color: var(--rose); }
+
+/* ─── Review Grid ─── */
+.review-grid {
+  columns: 3; column-gap: 1.5rem;
+}
+@media (max-width: 900px) { .review-grid { columns: 2; } }
+@media (max-width: 580px) { .review-grid { columns: 1; } }
+
+.review-card {
+  break-inside: avoid; background: white; border-radius: var(--radius);
+  padding: 1.75rem; margin-bottom: 1.5rem;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  transition: transform var(--transition), box-shadow var(--transition);
+  display: block;
+}
+.review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.review-header { display: flex; align-items: flex-start; gap: 0.85rem; margin-bottom: 1rem; }
+.reviewer-avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-heading); font-size: 1rem; font-weight: 600;
+  border: 2px solid white; box-shadow: var(--shadow);
+}
+.reviewer-info { flex: 1; }
+.reviewer-name { font-size: 0.92rem; font-weight: 600; color: var(--text); }
+.reviewer-type { font-size: 0.72rem; color: var(--text-lt); margin-top: 1px; }
+.review-stars { font-size: 0.8rem; letter-spacing: 1px; margin-top: 2px; }
+
+.review-badge {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+}
+.badge-wedding { background: var(--rose-lt); color: var(--rose-dk); }
+.badge-event   { background: var(--sage-lt); color: var(--sage-dk); }
+.badge-gift    { background: var(--gold-lt); color: #7A5C1E; }
+.badge-funeral { background: #EDF0F5; color: #4A5568; }
+
+.review-quote {
+  font-family: var(--ff-display); font-size: 1rem; line-height: 1.75;
+  color: var(--text-mid); font-style: italic; position: relative;
+  padding-left: 1.25rem;
+}
+.review-quote::before {
+  content: '\201C'; position: absolute; left: 0; top: -0.15rem;
+  font-size: 2rem; color: var(--rose); opacity: 0.4; line-height: 1;
+  font-family: var(--ff-display);
+}
+
+.review-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--border); }
+.review-date { font-size: 0.72rem; color: var(--text-lt); }
+.review-verified { font-size: 0.7rem; color: var(--sage-dk); display: flex; align-items: center; gap: 0.25rem; }
+
+/* Featured review */
+.review-card.featured {
+  background: linear-gradient(135deg, #FDF0F4 0%, #FDFAF5 60%, #EFF5F0 100%);
+  border-color: rgba(200,82,107,0.25);
+}
+.featured-crown { font-size: 0.72rem; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.35rem; }
+
+/* ─── Press Section ─── */
+.press-section { background: var(--text); }
+.press-section .section-title { color: white; }
+.press-section .section-title em { color: var(--blush); }
+.press-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; margin-top: 3rem; border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); overflow: hidden; }
+.press-logo-item {
+  padding: 2rem 1.5rem; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: background var(--transition);
+}
+.press-logo-item:hover { background: rgba(255,255,255,0.05); }
+.press-logo-name { font-family: var(--ff-display); font-size: 1.2rem; color: rgba(255,255,255,0.35); font-style: italic; transition: color var(--transition); }
+.press-logo-item:hover .press-logo-name { color: rgba(255,255,255,0.7); }
+.press-logo-desc { font-size: 0.7rem; color: rgba(255,255,255,0.2); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ─── Stats Strip ─── */
+.stats-strip { background: linear-gradient(135deg, var(--rose-dk) 0%, var(--rose) 60%, #D4627A 100%); padding: clamp(2.5rem,5vw,4rem) clamp(1rem,5vw,3rem); position: relative; overflow: hidden; }
+.stats-strip::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.04'%3E%3Cpath d='M30 5C20 5 15 15 15 20C10 20 5 25 5 30C5 35 10 40 15 40C15 45 20 55 30 55C40 55 45 45 45 40C50 40 55 35 55 30C55 25 50 20 45 20C45 15 40 5 30 5Z'/%3E%3C/g%3E%3C/svg%3E") repeat;
+  pointer-events: none;
+}
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center; position: relative; }
+.stat-item .num { font-family: var(--ff-display); font-size: clamp(2.2rem,5vw,3.2rem); font-weight: 600; color: white; line-height: 1; }
+.stat-item .lbl { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 0.4rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ─── CTA Band ─── */
+.cta-band { background: linear-gradient(to bottom, var(--cream), var(--warm)); padding: clamp(3.5rem,7vw,6rem) clamp(1rem,5vw,3rem); text-align: center; }
+.cta-band h2 { font-family: var(--ff-display); font-size: clamp(2rem,5vw,3.5rem); color: var(--text); margin-bottom: 1rem; }
+.cta-band h2 em { color: var(--rose-dk); font-style: italic; }
+.cta-band p { font-size: 1rem; color: var(--text-mid); max-width: 480px; margin: 0 auto 2.25rem; line-height: 1.8; }
+
+/* ─── Footer ─── */
+footer { background: var(--text); color: rgba(255,255,255,0.45); text-align: center; padding: 2rem; font-size: 0.8rem; }
+footer strong { color: rgba(255,255,255,0.8); font-family: var(--ff-display); font-style: italic; }
+</style>
+</head>
+<body>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop(event)">↑</button>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-brand-wrap">
+    <div class="nav-brand">Bloom <span>&</span> Petal</div>
+    <div class="nav-tagline">Luxury Floral Design</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="reviews.html" class="active">Reviews</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="contact.html" class="nav-cta">Inquire Now</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="gallery.html" onclick="closeMobileNav()">Gallery</a>
+  <a href="packages.html" onclick="closeMobileNav()">Packages</a>
+  <a href="about.html" onclick="closeMobileNav()">About</a>
+  <a href="reviews.html" onclick="closeMobileNav()">Reviews</a>
+  <a href="contact.html" class="nav-cta" onclick="closeMobileNav()">Inquire Now</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <span class="petal-float">🌸</span>
+  <span class="petal-float">🌷</span>
+  <span class="petal-float">🌺</span>
+  <div class="page-hero-inner">
+    <div class="eyebrow fade-up">✦ Client Love</div>
+    <h1 class="fade-up fade-up-delay-1">Words From Our<br><em>Happy Clients</em></h1>
+    <p class="fade-up fade-up-delay-2">Over 500 events. One consistent truth — flowers crafted with genuine care create memories that last a lifetime.</p>
+  </div>
+</div>
+
+<section style="background:var(--white)">
+  <div class="section-inner">
+    <div class="score-summary fade-up">
+      <div class="score-big">
+        <div class="score-num">4.9</div>
+        <div class="score-stars">★★★★★</div>
+        <div class="score-lbl">Overall Rating</div>
+      </div>
+      <div>
+        <div class="score-bars">
+          <div class="score-bar-row">
+            <div class="bar-label">5 ★</div>
+            <div class="bar-track"><div class="bar-fill" data-width="0.93"></div></div>
+            <div class="bar-count">465</div>
+          </div>
+          <div class="score-bar-row">
+            <div class="bar-label">4 ★</div>
+            <div class="bar-track"><div class="bar-fill" data-width="0.06" style="background: linear-gradient(to right, #E8A040, #C9A96E)"></div></div>
+            <div class="bar-count">29</div>
+          </div>
+          <div class="score-bar-row">
+            <div class="bar-label">3 ★</div>
+            <div class="bar-track"><div class="bar-fill" data-width="0.01" style="background: linear-gradient(to right, #94A3B8, #7A9E7E)"></div></div>
+            <div class="bar-count">6</div>
+          </div>
+          <div class="score-bar-row">
+            <div class="bar-label">2 ★</div>
+            <div class="bar-track"><div class="bar-fill" data-width="0.003" style="background: linear-gradient(to right, #94A3B8, #7A9E7E)"></div></div>
+            <div class="bar-count">2</div>
+          </div>
+          <div class="score-bar-row">
+            <div class="bar-label">1 ★</div>
+            <div class="bar-track"><div class="bar-fill" data-width="0.001" style="background: linear-gradient(to right, #94A3B8, #7A9E7E)"></div></div>
+            <div class="bar-count">1</div>
+          </div>
+        </div>
+        <div class="score-meta">
+          <div class="score-meta-item">🌸 <span>503</span> total reviews</div>
+          <div class="score-meta-item">💍 <span>68%</span> wedding clients</div>
+          <div class="score-meta-item">🎉 <span>24%</span> event clients</div>
+          <div class="score-meta-item">🎁 <span>8%</span> gifting orders</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="write-review-container fade-up">
+      <h2 class="form-title">Share Your Experience</h2>
+      <p class="form-subtitle">We would love to hear your feedback. Tell us how we brought your vision to life.</p>
+      
+      <form id="clientReviewForm" class="review-form" onsubmit="submitNewReview(event)">
+        <div class="form-group">
+          <label for="clientName">Your Name</label>
+          <input type="text" id="clientName" placeholder="e.g., Eleanor Vance" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="clientType">Occasion / Service Details</label>
+          <input type="text" id="clientType" placeholder="e.g., Anniversary Bouquet, Spring Wedding" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Rate Us</label>
+          <div class="star-rating-widget" id="starWidget">
+            <span data-value="1" onclick="setFormRating(1)">★</span>
+            <span data-value="2" onclick="setFormRating(2)">★</span>
+            <span data-value="3" onclick="setFormRating(3)">★</span>
+            <span data-value="4" onclick="setFormRating(4)">★</span>
+            <span data-value="5" onclick="setFormRating(5)">★</span>
+          </div>
+          <input type="hidden" id="clientRating" value="5" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="clientCategory">Service Category</label>
+          <select id="clientCategory" required>
+            <option value="wedding">💍 Wedding</option>
+            <option value="event">🎉 Event</option>
+            <option value="gift">🎁 Gifting</option>
+          </select>
+        </div>
+        
+        <div class="form-group full-width">
+          <label for="clientQuote">Your Thoughts & Comments</label>
+          <textarea id="clientQuote" rows="4" placeholder="Describe the arrangements, the atmosphere, or working with our team..." required></textarea>
+        </div>
+        
+        <div class="form-group full-width" style="margin-top: 0.5rem;">
+          <button type="submit" class="btn btn-rose" style="width: fit-content; align-self: flex-start;">Submit Review ✦</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="filter-tabs fade-up" id="filterTabs">
+      <button class="filter-tab active" onclick="filterReviews('all', this)">All Reviews</button>
+      <button class="filter-tab" onclick="filterReviews('wedding', this)">💍 Weddings</button>
+      <button class="filter-tab" onclick="filterReviews('event', this)">🎉 Events</button>
+      <button class="filter-tab" onclick="filterReviews('gift', this)">🎁 Gifting</button>
+    </div>
+
+    <div class="review-grid" id="reviewGrid">
+
+      <div class="review-card featured fade-up" data-category="wedding">
+        <div class="featured-crown">✦ Editor's Pick</div>
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--rose-lt);color:var(--rose-dk)">CH</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">Charlotte Hughes</div>
+            <div class="reviewer-type">Bride — Summer Wedding</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-wedding">Wedding</div>
+        </div>
+        <p class="review-quote">
+          Isabella and her team didn't just do our flowers — they understood our entire love story. The ceremony arch was so breathtaking that guests literally gasped when the doors opened. Three months on, people are still talking about it. If you are considering Bloom & Petal for your wedding, stop considering and just book them. You will never regret it.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">June 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-delay-1" data-category="event">
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--sage-lt);color:var(--sage-dk)">MP</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">Marcus Pemberton</div>
+            <div class="reviewer-type">Corporate Gala — 400 guests</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-event">Event</div>
+        </div>
+        <p class="review-quote">
+          We host four major galas a year and have worked with florists across London. None compare. Oliver's centrepiece towers transformed our venue into something otherworldly. Our CEO called them the best investment we've ever made in an event.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">October 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-delay-2" data-category="gift">
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--gold-lt);color:#7A5C1E">SE</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">Sophia Elaine</div>
+            <div class="reviewer-type">Birthday Gift Arrangement</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-gift">Gift</div>
+        </div>
+        <p class="review-quote">
+          I ordered a birthday arrangement for my mother with very specific flower preferences. What arrived was so far beyond what I described — it was as if they read her personality through my words. She cried. So did I.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">August 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up" data-category="wedding">
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--blush);color:var(--rose-dk)">JL</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">James & Lily Thornton</div>
+            <div class="reviewer-type">Wedding — September 2024</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-wedding">Wedding</div>
+        </div>
+        <p class="review-quote">
+          From the initial consultation where Isabella listened to every tiny detail, to the moment we walked into our venue and were left speechless — Bloom & Petal is in a class of its own. Our tablescape looked like it belonged in a magazine.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">September 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-delay-1" data-category="event">
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--sage-lt);color:var(--sage-dk)">RK</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">Rachel Knowles</div>
+            <div class="reviewer-type">Brand Launch — Claridge's</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-event">Event</div>
+        </div>
+        <p class="review-quote">
+          Our brand launch needed flowers that communicated luxury, freshness, and a British sensibility. Oliver delivered all three — and then some. Every photograph from the evening features flowers that look almost impossibly beautiful.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">July 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-delay-2" data-category="wedding">
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--rose-lt);color:var(--rose-dk)">AW</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">Amara Webb</div>
+            <div class="reviewer-type">Intimate Wedding — 50 guests</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-wedding">Wedding</div>
+        </div>
+        <p class="review-quote">
+          Our budget was modest but our vision wasn't. Bloom & Petal never made us feel like a small client. Margot worked with us for weeks to create something genuinely extraordinary within our means. Pure professionalism and kindness throughout.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">May 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up" data-category="gift">
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--gold-lt);color:#7A5C1E">TN</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">Thomas Nakamura</div>
+            <div class="reviewer-type">Sympathy Arrangement</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-funeral">Sympathy</div>
+        </div>
+        <p class="review-quote">
+          In a very difficult time, Cleo handled everything with such sensitivity and grace. The arrangement she created for my father's memorial was exactly right — dignified, beautiful, full of meaning. I cannot thank them enough.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">March 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-delay-1" data-category="wedding">
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--blush);color:var(--rose-dk)">PF</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">Priya & Felix Okafor</div>
+            <div class="reviewer-type">Multicultural Wedding</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-wedding">Wedding</div>
+        </div>
+        <p class="review-quote">
+          Our wedding blended Indian and British traditions and we needed a florist who truly understood both. Isabella researched so deeply — she even knew the significance of marigolds in Hindu ceremony. The blend of marigold, peony, and rose was glorious.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">November 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-delay-2" data-category="event">
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--sage-lt);color:var(--sage-dk)">DH</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">Diana Hargreaves</div>
+            <div class="reviewer-type">Private Dinner — 30 guests</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-event">Event</div>
+        </div>
+        <p class="review-quote">
+          Every dinner party I host, guests ask who does my flowers. The answer is always the same. Bloom & Petal have become an essential part of how I entertain — I simply cannot imagine hosting without them.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">December 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up" data-category="gift">
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--rose-lt);color:var(--rose-dk)">EV</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">Eleanor Vance</div>
+            <div class="reviewer-type">Anniversary Bouquet</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-gift">Gift</div>
+        </div>
+        <p class="review-quote">
+          Twenty-five years of marriage and my husband still knows the way to my heart. He's been ordering from Bloom & Petal for our anniversary for five years running. Each year, they somehow manage to outdo the last.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">February 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-delay-1" data-category="wedding">
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--blush);color:var(--rose-dk)">NB</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">Natasha Beaumont</div>
+            <div class="reviewer-type">Destination Wedding — Tuscany</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-wedding">Wedding</div>
+        </div>
+        <p class="review-quote">
+          They flew to Tuscany for us without a single complaint and collaborated beautifully with our Italian venue. The lush, overflowing arrangements felt completely native to the setting — wild roses, olive branches, and peonies that looked as though they'd grown there for centuries.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">June 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-delay-2" data-category="event">
+        <div class="review-header">
+          <div class="reviewer-avatar" style="background:var(--sage-lt);color:var(--sage-dk)">LC</div>
+          <div class="reviewer-info">
+            <div class="reviewer-name">Lucinda Clarke</div>
+            <div class="reviewer-type">Charity Ball — 600 guests</div>
+            <div class="review-stars" style="color:var(--gold)">★★★★★</div>
+          </div>
+          <div class="review-badge badge-event">Event</div>
+        </div>
+        <p class="review-quote">
+          Our annual charity gala raised 40% more than last year. I firmly believe the atmosphere Bloom & Petal created was a huge part of that — guests felt they were somewhere truly special, and gave accordingly. Worth every penny, and more.
+        </p>
+        <div class="review-footer">
+          <div class="review-date">April 2024</div>
+          <div class="review-verified">✓ Verified Client</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="press-section">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:1rem">
+      <div class="section-label fade-up" style="background:rgba(200,82,107,0.15);color:var(--blush);border-color:rgba(200,82,107,0.25);margin:0 auto 0.75rem">✦ As Seen In</div>
+      <h2 class="section-title fade-up fade-up-delay-1"><em>Trusted</em> by the World's<br>Finest Publications</h2>
+    </div>
+    <div class="press-logos fade-up fade-up-delay-2">
+      <div class="press-logo-item"><div class="press-logo-name">Vogue</div><div class="press-logo-desc">Brides Issue 2023</div></div>
+      <div class="press-logo-item"><div class="press-logo-name">Harper's Bazaar</div><div class="press-logo-desc">Top Florists 2024</div></div>
+      <div class="press-logo-item"><div class="press-logo-name">Tatler</div><div class="press-logo-desc">Address Book 2024</div></div>
+      <div class="press-logo-item"><div class="press-logo-name">The Times</div><div class="press-logo-desc">Style Magazine</div></div>
+      <div class="press-logo-item"><div class="press-logo-name">Martha Stewart</div><div class="press-logo-desc">Weddings 2023</div></div>
+      <div class="press-logo-item"><div class="press-logo-name">Condé Nast</div><div class="press-logo-desc">Traveller Feature</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-item fade-up"><div class="num">4.9</div><div class="lbl">Average Rating</div></div>
+    <div class="stat-item fade-up fade-up-delay-1"><div class="num">503</div><div class="lbl">Verified Reviews</div></div>
+    <div class="stat-item fade-up fade-up-delay-2"><div class="num">97%</div><div class="lbl">Would Recommend</div></div>
+    <div class="stat-item fade-up fade-up-delay-3"><div class="num">500+</div><div class="lbl">Events Styled</div></div>
+  </div>
+</div>
+
+<div class="cta-band">
+  <h2 class="fade-up">Ready to Add <em>Your Story</em>?</h2>
+  <p class="fade-up fade-up-delay-1">Join over 500 clients who trusted Bloom & Petal with their most important days. We would be honoured to be part of yours.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap" class="fade-up fade-up-delay-2">
+    <a href="contact.html" class="btn btn-rose btn-lg">Start Your Enquiry ✦</a>
+    <a href="packages.html" class="btn btn-outline btn-lg">View Packages</a>
+  </div>
+</div>
+
+<footer>
+  <strong>Bloom & Petal</strong> &mdash; Luxury Floral Design &copy; 2024. Crafted with love in London.
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  const btn = document.getElementById('scrollTopBtn');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  btn.classList.toggle('visible', window.scrollY > 500);
+});
+function scrollToTop(e) { e.preventDefault(); window.scrollTo({ top:0, behavior:'smooth' }); }
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+/* ─ Intersection observer for fade-up & bar animations ─ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate bar fills when the score summary enters view
+      if (e.target.classList.contains('score-summary')) {
+        setTimeout(() => {
+          document.querySelectorAll('.bar-fill').forEach(bar => {
+            const w = parseFloat(bar.dataset.width);
+            bar.style.transform = 'scaleX(' + w + ')';
+            bar.classList.add('animate');
+          });
+        }, 200);
+      }
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* ─ Filter reviews ─ */
+function filterReviews(category, btn) {
+  // Update tabs
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Show/hide cards
+  document.querySelectorAll('.review-card').forEach(card => {
+    const cat = card.dataset.category;
+    const show = category === 'all' || cat === category;
+    card.style.display = show ? 'block' : 'none';
+  });
+}
+
+/* ─ Interactive Star Widget Handler ─ */
+function setFormRating(rating) {
+  document.getElementById('clientRating').value = rating;
+  const stars = document.querySelectorAll('#starWidget span');
+  stars.forEach((star, index) => {
+    if (index < rating) {
+      star.classList.add('selected');
+    } else {
+      star.classList.remove('selected');
+    }
+  });
+}
+// Set 5 stars by default visually on load
+setFormRating(5);
+
+/* ─ Dynamic Form Processing ─ */
+function submitNewReview(event) {
+  event.preventDefault();
+
+  const name = document.getElementById('clientName').value;
+  const type = document.getElementById('clientType').value;
+  const rating = parseInt(document.getElementById('clientRating').value);
+  const category = document.getElementById('clientCategory').value;
+  const quote = document.getElementById('clientQuote').value;
+  
+  // Create initials for avatar
+  const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2) || 'C';
+  
+  // Set date text dynamically
+  const dateOptions = { month: 'long', year: 'numeric' };
+  const formattedDate = new Date().toLocaleDateString('en-US', dateOptions);
+
+  // Generate star template strings
+  let starString = '';
+  for(let i=0; i<5; i++) {
+    starString += i < rating ? '★' : '☆';
+  }
+
+  // Determine Badge styling details
+  let badgeClass = 'badge-gift';
+  let badgeText = 'Gift';
+  let avatarColors = 'background:var(--gold-lt);color:#7A5C1E';
+  
+  if (category === 'wedding') {
+    badgeClass = 'badge-wedding';
+    badgeText = 'Wedding';
+    avatarColors = 'background:var(--rose-lt);color:var(--rose-dk)';
+  } else if (category === 'event') {
+    badgeClass = 'badge-event';
+    badgeText = 'Event';
+    avatarColors = 'background:var(--sage-lt);color:var(--sage-dk)';
+  }
+
+  // Build out new DOM elements safely
+  const grid = document.getElementById('reviewGrid');
+  const card = document.createElement('div');
+  card.className = 'review-card visible';
+  card.dataset.category = category;
+
+  card.innerHTML = `
+    <div class="review-header">
+      <div class="reviewer-avatar" style="${avatarColors}">${initials}</div>
+      <div class="reviewer-info">
+        <div class="reviewer-name">${name}</div>
+        <div class="reviewer-type">${type}</div>
+        <div class="review-stars" style="color:var(--gold)">${starString}</div>
+      </div>
+      <div class="review-badge ${badgeClass}">${badgeText}</div>
+    </div>
+    <p class="review-quote">${quote}</p>
+    <div class="review-footer">
+      <div class="review-date">${formattedDate}</div>
+      <div class="review-verified">✓ Verified Client</div>
+    </div>
+  `;
+
+  // Prepend to top of masonry elements layout structure
+  grid.insertBefore(card, grid.firstChild);
+
+  // Reset inputs and reset widget defaults safely
+  document.getElementById('clientReviewForm').reset();
+  setFormRating(5);
+
+  // Scroll smooth visual response to see their beautiful comment
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>

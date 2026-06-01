@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inquire Now — Bloom & Petal | Luxury Floral Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rose:      #C8526B;
+  --rose-lt:   #F7E8EC;
+  --rose-dk:   #8B2D41;
+  --blush:     #F2D4DA;
+  --sage:      #7A9E7E;
+  --sage-lt:   #EAF2EB;
+  --sage-dk:   #3E6642;
+  --cream:     #FDF8F0;
+  --warm:      #F5EDD8;
+  --gold:      #C9A96E;
+  --gold-lt:   #F5EED8;
+  --text:      #2A1A1F;
+  --text-mid:  #6B4A52;
+  --text-lt:   #A8828C;
+  --border:    rgba(200,82,107,0.15);
+  --white:     #FFFFFF;
+  --shadow:    0 4px 24px rgba(42,26,31,0.08);
+  --shadow-lg: 0 12px 48px rgba(42,26,31,0.14);
+  --shadow-xl: 0 24px 72px rgba(42,26,31,0.18);
+  --radius:    16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --ff-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --ff-heading: 'Playfair Display', Georgia, serif;
+  --ff-body:    'Jost', sans-serif;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+img { display: block; width: 100%; }
+button, a { cursor: pointer; font-family: var(--ff-body); }
+
+/* ─── Scroll-to-Top ─── */
+.scroll-top {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--rose); color: white;
+  border: none; font-size: 1.2rem;
+  box-shadow: var(--shadow-lg);
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.scroll-top.visible { opacity: 1; pointer-events: all; }
+.scroll-top:hover { transform: translateY(-4px); background: var(--rose-dk); }
+
+/* ─── Navbar ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(253,248,240,0.88);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 clamp(1rem, 5vw, 3rem);
+  display: flex; align-items: center; justify-content: space-between;
+  height: 76px;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+nav.scrolled { background: rgba(253,248,240,0.97); box-shadow: var(--shadow); }
+.nav-brand-wrap { display: flex; flex-direction: column; cursor: pointer; text-decoration: none; }
+.nav-brand { font-family: var(--ff-display); font-size: 1.65rem; color: var(--rose-dk); font-style: italic; line-height: 1; }
+.nav-brand span { color: var(--sage); font-style: normal; }
+.nav-tagline { font-size: 0.65rem; color: var(--text-lt); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 3px; }
+.nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--text-mid); font-size: 0.875rem; font-weight: 500;
+  padding: 0.5rem 0.9rem; border-radius: 50px;
+  transition: color var(--transition), background var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0.3rem; left: 50%; transform: translateX(-50%);
+  width: 0; height: 1.5px; background: var(--rose); transition: width var(--transition); border-radius: 2px;
+}
+.nav-links a:hover { color: var(--rose); }
+.nav-links a:hover::after { width: 60%; }
+.nav-links a.active { color: var(--rose-dk); }
+.nav-links a.active::after { width: 60%; }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.6rem 1.4rem; border-radius: 50px;
+  background: var(--rose); color: white;
+  font-size: 0.875rem; font-weight: 500; text-decoration: none;
+  border: none; transition: all var(--transition);
+  box-shadow: 0 4px 16px rgba(200,82,107,0.3);
+}
+.nav-cta:hover { background: var(--rose-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,82,107,0.35); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 0.5rem; cursor: pointer; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--rose-dk); border-radius: 2px; transition: all var(--transition); }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-nav {
+  display: none; position: fixed; top: 76px; left: 0; right: 0; z-index: 99;
+  background: rgba(253,248,240,0.98); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem clamp(1rem, 5vw, 3rem) 2rem;
+  flex-direction: column; gap: 0.5rem; box-shadow: var(--shadow-lg);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a { text-decoration: none; color: var(--text-mid); font-size: 1rem; font-weight: 500; padding: 0.75rem 1rem; border-radius: var(--radius-sm); transition: all var(--transition); }
+.mobile-nav a:hover { background: var(--rose-lt); color: var(--rose-dk); }
+.mobile-nav .nav-cta { margin-top: 0.5rem; justify-content: center; }
+@media (max-width: 850px) { .nav-links, .nav-right .nav-cta { display: none; } .hamburger { display: flex; } }
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.7rem 1.5rem; border-radius: 50px;
+  font-size: 0.9rem; font-weight: 500; border: none;
+  text-decoration: none; transition: all var(--transition);
+  cursor: pointer; font-family: var(--ff-body);
+}
+.btn-rose { background: var(--rose); color: white; box-shadow: 0 4px 16px rgba(200,82,107,0.3); }
+.btn-rose:hover { background: var(--rose-dk); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,82,107,0.38); }
+.btn-outline { background: transparent; color: var(--rose); border: 1.5px solid var(--rose); }
+.btn-outline:hover { background: var(--rose); color: white; transform: translateY(-2px); }
+.btn-sage { background: var(--sage); color: white; box-shadow: 0 4px 16px rgba(122,158,126,0.3); }
+.btn-sage:hover { background: var(--sage-dk); transform: translateY(-2px); }
+.btn-lg { padding: 0.9rem 2.2rem; font-size: 1rem; }
+
+/* ─── Fade Animations ─── */
+.fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1); }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up-delay-1 { transition-delay: 0.15s; }
+.fade-up-delay-2 { transition-delay: 0.3s; }
+.fade-up-delay-3 { transition-delay: 0.45s; }
+.fade-up-delay-4 { transition-delay: 0.6s; }
+
+/* ─── Page Hero Banner ─── */
+.page-hero {
+  padding-top: 76px;
+  background: linear-gradient(150deg, #FDF0F4 0%, var(--warm) 50%, #EFF5F0 100%);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 400px; text-align: center;
+}
+.page-hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 600px 400px at 70% 50%, rgba(200,82,107,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 20% 60%, rgba(122,158,126,0.09) 0%, transparent 70%);
+}
+.petal-float {
+  position: absolute; pointer-events: none;
+  animation: floatPetal 8s ease-in-out infinite;
+  opacity: 0.07;
+}
+.petal-float:nth-child(1) { top: 10%; right: 8%; font-size: clamp(4rem,8vw,9rem); animation-delay: 0s; }
+.petal-float:nth-child(2) { bottom: 10%; left: 5%; font-size: clamp(2rem,5vw,6rem); animation-delay: 3s; opacity: 0.06; }
+.petal-float:nth-child(3) { top: 30%; left: 2%; font-size: clamp(2rem,4vw,5rem); animation-delay: 1.5s; opacity: 0.05; }
+@keyframes floatPetal { 0%,100%{transform:translateY(0) rotate(0deg);} 33%{transform:translateY(-18px) rotate(5deg);} 66%{transform:translateY(-8px) rotate(-3deg);} }
+
+.page-hero-inner { position: relative; z-index: 1; padding: clamp(3rem,6vw,5rem) clamp(1rem,5vw,3rem); }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--rose); background: var(--rose-lt); padding: 0.4rem 1rem; border-radius: 50px;
+  margin-bottom: 1.5rem; border: 1px solid rgba(200,82,107,0.2);
+}
+.page-hero h1 {
+  font-family: var(--ff-display); font-size: clamp(3rem,7vw,5.5rem);
+  font-weight: 600; line-height: 1.1; color: var(--text);
+  margin-bottom: 1rem;
+}
+.page-hero h1 em { color: var(--rose-dk); font-style: italic; }
+.page-hero p { font-size: 1.05rem; color: var(--text-mid); max-width: 540px; margin: 0 auto; line-height: 1.8; }
+
+/* ─── Section Layout ─── */
+section { padding: clamp(4rem,8vw,7rem) clamp(1rem,5vw,3rem); }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--rose); background: var(--rose-lt); padding: 0.4rem 1rem; border-radius: 50px;
+  margin-bottom: 1.25rem; border: 1px solid rgba(200,82,107,0.2);
+}
+.section-title {
+  font-family: var(--ff-display); font-size: clamp(2rem,4.5vw,3.5rem);
+  font-weight: 600; line-height: 1.15; color: var(--text); margin-bottom: 1rem;
+}
+.section-title em { color: var(--rose-dk); font-style: italic; }
+
+/* ─── Contact Interactive Form & Grid ─── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.contact-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border);
+}
+
+/* ── Form Inputs ── */
+.form-group-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+@media (max-width: 600px) { .form-group-row { grid-template-columns: 1fr; } }
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-mid);
+  margin-bottom: 0.5rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  font-family: var(--ff-body);
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--cream);
+  border: 1px solid rgba(200,82,107,0.1);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--rose);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(200,82,107,0.08);
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+/* ── Info Side Block ── */
+.info-sidebar {
+  padding: 1rem 0;
+}
+.info-item {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+.info-icon {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--rose-lt); display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; border: 1px solid rgba(200,82,107,0.15);
+  flex-shrink: 0;
+}
+.info-text h3 {
+  font-family: var(--ff-heading);
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+.info-text p, .info-text a {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-mid);
+  text-decoration: none;
+}
+.info-text a {
+  transition: color var(--transition);
+}
+.info-text a:hover {
+  color: var(--rose);
+}
+
+/* ── Studio Hours Card ── */
+.hours-box {
+  background: var(--warm);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  border: 1px solid rgba(201,169,110,0.2);
+  margin-top: 3rem;
+}
+.hours-box h4 {
+  font-family: var(--ff-heading);
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hours-list {
+  list-style: none;
+}
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  padding: 0.4rem 0;
+  color: var(--text-mid);
+  border-bottom: 1px dashed rgba(42,26,31,0.1);
+}
+.hours-list li:last-child {
+  border-bottom: none;
+}
+
+/* ─── Footer ─── */
+footer { background: var(--text); color: rgba(255,255,255,0.45); text-align: center; padding: 2rem; font-size: 0.8rem; }
+footer strong { color: rgba(255,255,255,0.8); font-family: var(--ff-display); font-style: italic; }
+</style>
+</head>
+<body>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop(event)">↑</button>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-brand-wrap">
+    <div class="nav-brand">Bloom <span>&</span> Petal</div>
+    <div class="nav-tagline">Luxury Floral Design</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="contact.html" class="nav-cta">Inquire Now</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="gallery.html" onclick="closeMobileNav()">Gallery</a>
+  <a href="packages.html" onclick="closeMobileNav()">Packages</a>
+  <a href="about.html" onclick="closeMobileNav()">About</a>
+  <a href="reviews.html" onclick="closeMobileNav()">Reviews</a>
+  <a href="contact.html" class="nav-cta" onclick="closeMobileNav()">Inquire Now</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <span class="petal-float">🌸</span>
+  <span class="petal-float">🌹</span>
+  <span class="petal-float">🌿</span>
+  <div class="page-hero-inner">
+    <div class="eyebrow fade-up">✦ Connection</div>
+    <h1 class="fade-up fade-up-delay-1">Let’s Begin Your <em>Vision</em></h1>
+    <p class="fade-up fade-up-delay-2">Whether a grand royal gala or an intimate countryside wedding, we want to hear the story behind your celebration.</p>
+  </div>
+</div>
+
+<section style="background: var(--white);">
+  <div class="section-inner">
+    <div class="contact-grid">
+      
+      <div class="contact-card fade-up">
+        <div class="section-label">✦ Consultation Inquiries</div>
+        <h2 class="section-title" style="margin-bottom: 2rem;">Tell Us About Your <em>Event</em></h2>
+        
+        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Thank you! Your inquiry has been sent.');">
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="firstname">First Name</label>
+              <input type="text" id="firstname" name="firstname" required placeholder="Isabella">
+            </div>
+            <div class="form-group">
+              <label for="lastname">Last Name</label>
+              <input type="text" id="lastname" name="lastname" required placeholder="Harte">
+            </div>
+          </div>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+44 7123 456789">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="eventtype">Inquiry Type / Event Nature</label>
+            <select id="eventtype" name="eventtype">
+              <option value="wedding">Luxury Wedding Floral Styling</option>
+              <option value="corporate">Corporate Gala & Installations</option>
+              <option value="private">Private Celebrations & Soirées</option>
+              <option value="editorial">Editorial, Brand & Vogue Commissions</option>
+              <option value="other">Other Unique Concepts</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="eventdate">Anticipated Date (Optional)</label>
+            <input type="date" id="eventdate" name="eventdate">
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Vision & Details</label>
+            <textarea id="message" name="message" required placeholder="Share a few beautifully detailed notes about your theme, color palette, or preferred flower varieties..."></textarea>
+          </div>
+
+          <div style="margin-top: 2rem;">
+            <button type="submit" class="btn btn-rose btn-lg" style="width: 100%; justify-content: center;">Send Inquiry ✦</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="info-sidebar fade-up fade-up-delay-2">
+        <div class="section-label">✦ Direct Lines</div>
+        <h2 class="section-title" style="font-size: 2.2rem; margin-bottom: 2.5rem;">Bloom & Petal <em>Details</em></h2>
+        
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <h3>Addis Ababa Gallery</h3>
+            <p>Menen, Sidist kilo<br>Addis Ababa<br>Ethiopia</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <h3>Speak via Phone</h3>
+            <p><a href="tel:+442071234567">+251 938667874</a></p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div class="info-text">
+            <h3>Bloom & Petal Electronic Mail</h3>
+            <p><a href="mailto:concierge@bloomandpetal.co.uk">bloom&petal@gmail.com</a></p>
+          </div>
+        </div>
+
+        <div class="hours-box">
+          <h4><span>✨</span> Studio Consulting Hours</h4>
+          <ul class="hours-list">
+            <li><span>Monday — Friday</span> <span>09:00 - 18:00</span></li>
+            <li><span>Saturday</span> <span>10:00 - 16:00</span></li>
+            <li><span>Sunday & Bank Holidays</span> <span>By Royal Appointment</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Bloom & Petal</strong> &mdash; Luxury Floral Design &copy; 2024. Crafted with love in London.
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  const btn = document.getElementById('scrollTopBtn');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  btn.classList.toggle('visible', window.scrollY > 500);
+});
+function scrollToTop(e) { e.preventDefault(); window.scrollTo({ top:0, behavior:'smooth' }); }
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+/* ─ Intersection observer for fade-up ─ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

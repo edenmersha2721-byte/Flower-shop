@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Bloom & Petal | Luxury Floral Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rose:      #C8526B;
+  --rose-lt:   #F7E8EC;
+  --rose-dk:   #8B2D41;
+  --blush:     #F2D4DA;
+  --sage:      #7A9E7E;
+  --sage-lt:   #EAF2EB;
+  --sage-dk:   #3E6642;
+  --cream:     #FDF8F0;
+  --warm:      #F5EDD8;
+  --gold:      #C9A96E;
+  --gold-lt:   #F5EED8;
+  --text:      #2A1A1F;
+  --text-mid:  #6B4A52;
+  --text-lt:   #A8828C;
+  --border:    rgba(200,82,107,0.15);
+  --white:     #FFFFFF;
+  --shadow:    0 4px 24px rgba(42,26,31,0.08);
+  --shadow-lg: 0 12px 48px rgba(42,26,31,0.14);
+  --shadow-xl: 0 24px 72px rgba(42,26,31,0.18);
+  --radius:    16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --ff-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --ff-heading: 'Playfair Display', Georgia, serif;
+  --ff-body:    'Jost', sans-serif;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+img { display: block; width: 100%; }
+button, a { cursor: pointer; font-family: var(--ff-body); }
+
+/* ─── Scroll-to-Top ─── */
+.scroll-top {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--rose); color: white;
+  border: none; font-size: 1.2rem;
+  box-shadow: var(--shadow-lg);
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.scroll-top.visible { opacity: 1; pointer-events: all; }
+.scroll-top:hover { transform: translateY(-4px); background: var(--rose-dk); }
+
+/* ─── Navbar ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(253,248,240,0.88);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 clamp(1rem, 5vw, 3rem);
+  display: flex; align-items: center; justify-content: space-between;
+  height: 76px;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+nav.scrolled { background: rgba(253,248,240,0.97); box-shadow: var(--shadow); }
+.nav-brand-wrap { display: flex; flex-direction: column; cursor: pointer; text-decoration: none; }
+.nav-brand { font-family: var(--ff-display); font-size: 1.65rem; color: var(--rose-dk); font-style: italic; line-height: 1; }
+.nav-brand span { color: var(--sage); font-style: normal; }
+.nav-tagline { font-size: 0.65rem; color: var(--text-lt); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 3px; }
+.nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--text-mid); font-size: 0.875rem; font-weight: 500;
+  padding: 0.5rem 0.9rem; border-radius: 50px;
+  transition: color var(--transition), background var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0.3rem; left: 50%; transform: translateX(-50%);
+  width: 0; height: 1.5px; background: var(--rose); transition: width var(--transition); border-radius: 2px;
+}
+.nav-links a:hover { color: var(--rose); }
+.nav-links a:hover::after { width: 60%; }
+.nav-links a.active { color: var(--rose-dk); }
+.nav-links a.active::after { width: 60%; }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.6rem 1.4rem; border-radius: 50px;
+  background: var(--rose); color: white;
+  font-size: 0.875rem; font-weight: 500; text-decoration: none;
+  border: none; transition: all var(--transition);
+  box-shadow: 0 4px 16px rgba(200,82,107,0.3);
+}
+.nav-cta:hover { background: var(--rose-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,82,107,0.35); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 0.5rem; cursor: pointer; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--rose-dk); border-radius: 2px; transition: all var(--transition); }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-nav {
+  display: none; position: fixed; top: 76px; left: 0; right: 0; z-index: 99;
+  background: rgba(253,248,240,0.98); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem clamp(1rem, 5vw, 3rem) 2rem;
+  flex-direction: column; gap: 0.5rem; box-shadow: var(--shadow-lg);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a { text-decoration: none; color: var(--text-mid); font-size: 1rem; font-weight: 500; padding: 0.75rem 1rem; border-radius: var(--radius-sm); transition: all var(--transition); }
+.mobile-nav a:hover { background: var(--rose-lt); color: var(--rose-dk); }
+.mobile-nav .nav-cta { margin-top: 0.5rem; justify-content: center; }
+@media (max-width: 850px) { .nav-links, .nav-right .nav-cta { display: none; } .hamburger { display: flex; } }
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.7rem 1.5rem; border-radius: 50px;
+  font-size: 0.9rem; font-weight: 500; border: none;
+  text-decoration: none; transition: all var(--transition);
+  cursor: pointer; font-family: var(--ff-body);
+}
+.btn-rose { background: var(--rose); color: white; box-shadow: 0 4px 16px rgba(200,82,107,0.3); }
+.btn-rose:hover { background: var(--rose-dk); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,82,107,0.38); }
+.btn-outline { background: transparent; color: var(--rose); border: 1.5px solid var(--rose); }
+.btn-outline:hover { background: var(--rose); color: white; transform: translateY(-2px); }
+.btn-sage { background: var(--sage); color: white; box-shadow: 0 4px 16px rgba(122,158,126,0.3); }
+.btn-sage:hover { background: var(--sage-dk); transform: translateY(-2px); }
+.btn-lg { padding: 0.9rem 2.2rem; font-size: 1rem; }
+
+/* ─── Fade Animations ─── */
+.fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1); }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up-delay-1 { transition-delay: 0.15s; }
+.fade-up-delay-2 { transition-delay: 0.3s; }
+.fade-up-delay-3 { transition-delay: 0.45s; }
+.fade-up-delay-4 { transition-delay: 0.6s; }
+.fade-up-delay-5 { transition-delay: 0.75s; }
+
+/* ─── Page Hero Banner ─── */
+.page-hero {
+  padding-top: 76px;
+  background: linear-gradient(150deg, #FDF0F4 0%, var(--warm) 50%, #EFF5F0 100%);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 420px; text-align: center;
+}
+.page-hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 600px 400px at 70% 50%, rgba(200,82,107,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 20% 60%, rgba(122,158,126,0.09) 0%, transparent 70%);
+}
+.petal-float {
+  position: absolute; pointer-events: none;
+  animation: floatPetal 8s ease-in-out infinite;
+  opacity: 0.07;
+}
+.petal-float:nth-child(1) { top: 10%; right: 8%; font-size: clamp(4rem,8vw,9rem); animation-delay: 0s; }
+.petal-float:nth-child(2) { bottom: 10%; left: 5%; font-size: clamp(2rem,5vw,6rem); animation-delay: 3s; opacity: 0.06; }
+.petal-float:nth-child(3) { top: 30%; left: 2%; font-size: clamp(2rem,4vw,5rem); animation-delay: 1.5s; opacity: 0.05; }
+@keyframes floatPetal { 0%,100%{transform:translateY(0) rotate(0deg);} 33%{transform:translateY(-18px) rotate(5deg);} 66%{transform:translateY(-8px) rotate(-3deg);} }
+
+.page-hero-inner { position: relative; z-index: 1; padding: clamp(3rem,6vw,5rem) clamp(1rem,5vw,3rem); }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--rose); background: var(--rose-lt); padding: 0.4rem 1rem; border-radius: 50px;
+  margin-bottom: 1.5rem; border: 1px solid rgba(200,82,107,0.2);
+}
+.page-hero h1 {
+  font-family: var(--ff-display); font-size: clamp(3rem,7vw,5.5rem);
+  font-weight: 600; line-height: 1.1; color: var(--text);
+  margin-bottom: 1rem;
+}
+.page-hero h1 em { color: var(--rose-dk); font-style: italic; }
+.page-hero p { font-size: 1.05rem; color: var(--text-mid); max-width: 540px; margin: 0 auto; line-height: 1.8; }
+
+/* ─── Divider ─── */
+.divider { display: flex; align-items: center; gap: 1rem; margin: 0 auto; max-width: 200px; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.divider span { color: var(--rose); font-size: 1rem; }
+
+/* ─── Section ─── */
+section { padding: clamp(4rem,8vw,7rem) clamp(1rem,5vw,3rem); }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--rose); background: var(--rose-lt); padding: 0.4rem 1rem; border-radius: 50px;
+  margin-bottom: 1.25rem; border: 1px solid rgba(200,82,107,0.2);
+}
+.section-title {
+  font-family: var(--ff-display); font-size: clamp(2rem,4.5vw,3.5rem);
+  font-weight: 600; line-height: 1.15; color: var(--text); margin-bottom: 1rem;
+}
+.section-title em { color: var(--rose-dk); font-style: italic; }
+.section-title .green-em { color: var(--sage-dk); font-style: italic; }
+.section-body { font-size: 1rem; line-height: 1.85; color: var(--text-mid); max-width: 560px; }
+
+/* ─── Story Section ─── */
+.story-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem,6vw,5rem); align-items: center;
+}
+@media (max-width: 768px) { .story-grid { grid-template-columns: 1fr; } }
+
+.story-img-stack { position: relative; }
+.story-img-main {
+  border-radius: var(--radius-lg); overflow: hidden;
+  aspect-ratio: 4/5; box-shadow: var(--shadow-xl);
+  border: 4px solid rgba(255,255,255,0.7);
+}
+.story-img-main img { height: 100%; object-fit: cover; }
+.story-img-accent {
+  position: absolute; bottom: -2rem; right: -2rem;
+  width: 55%; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-lg); border: 4px solid white;
+  aspect-ratio: 4/3;
+}
+.story-img-accent img { height: 100%; object-fit: cover; }
+.story-badge {
+  position: absolute; top: 2rem; left: -2rem;
+  background: white; border-radius: var(--radius); padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0.75rem;
+  animation: floatBadge 5s ease-in-out infinite;
+}
+@keyframes floatBadge { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+.story-badge .badge-icon { font-size: 1.6rem; }
+.story-badge .badge-text { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.story-badge .badge-sub { font-size: 0.7rem; color: var(--text-lt); margin-top: 1px; }
+
+@media (max-width: 768px) {
+  .story-img-accent { bottom: -1rem; right: -0.5rem; }
+  .story-badge { left: -0.5rem; top: 1.5rem; }
+}
+
+.story-content { padding: 1rem 0; }
+.story-content .section-body { margin-bottom: 1.5rem; }
+.story-content .section-body + .section-body { margin-top: -0.5rem; }
+
+/* ─── Values ─── */
+.values-section { background: linear-gradient(135deg, var(--rose-lt) 0%, var(--warm) 50%, var(--sage-lt) 100%); }
+.values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.value-card {
+  background: white; border-radius: var(--radius); padding: 2rem 1.75rem;
+  box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.8);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.value-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--rose-lt); display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.25rem; border: 1px solid rgba(200,82,107,0.15);
+}
+.value-card.sage .value-icon { background: var(--sage-lt); border-color: rgba(122,158,126,0.2); }
+.value-card.gold .value-icon { background: var(--gold-lt); border-color: rgba(201,169,110,0.2); }
+.value-title { font-family: var(--ff-heading); font-size: 1.2rem; font-weight: 600; color: var(--text); margin-bottom: 0.6rem; }
+.value-desc { font-size: 0.88rem; line-height: 1.7; color: var(--text-mid); }
+
+/* ─── Timeline ─── */
+.timeline-wrap { max-width: 780px; margin: 3.5rem auto 0; }
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 0.4rem; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--rose), var(--sage));
+  border-radius: 2px;
+}
+.tl-item { position: relative; padding: 0 0 2.75rem 2.25rem; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot {
+  position: absolute; left: -2rem; top: 0.2rem;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--rose); border: 3px solid white;
+  box-shadow: 0 0 0 2px var(--rose);
+  transform: translateX(-50%);
+}
+.tl-item:nth-child(even) .tl-dot { background: var(--sage); box-shadow: 0 0 0 2px var(--sage); }
+.tl-year {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 0.3rem;
+}
+.tl-item:nth-child(even) .tl-year { color: var(--sage-dk); }
+.tl-title { font-family: var(--ff-heading); font-size: 1.15rem; color: var(--text); margin-bottom: 0.4rem; }
+.tl-body { font-size: 0.88rem; line-height: 1.7; color: var(--text-mid); }
+
+/* ─── Team ─── */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-top: 3.5rem; }
+.team-card {
+  background: white; border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.team-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.team-img { aspect-ratio: 3/4; overflow: hidden; position: relative; }
+.team-img img { height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+.team-card:hover .team-img img { transform: scale(1.06); }
+.team-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(42,26,31,0.55) 0%, transparent 55%);
+}
+.team-body { padding: 1.25rem 1.5rem 1.5rem; }
+.team-name { font-family: var(--ff-heading); font-size: 1.15rem; color: var(--text); margin-bottom: 0.2rem; }
+.team-role { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--rose); margin-bottom: 0.65rem; }
+.team-bio { font-size: 0.83rem; line-height: 1.65; color: var(--text-mid); }
+
+/* ─── Stats Strip ─── */
+.stats-strip {
+  background: var(--text);
+  padding: clamp(2.5rem,5vw,4rem) clamp(1rem,5vw,3rem);
+}
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center; }
+.stat-item .num { font-family: var(--ff-display); font-size: clamp(2.2rem,5vw,3.2rem); font-weight: 600; color: var(--blush); line-height: 1; }
+.stat-item .lbl { font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 0.4rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ─── CTA Band ─── */
+.cta-band {
+  background: linear-gradient(135deg, var(--rose-dk) 0%, var(--rose) 60%, #D4627A 100%);
+  padding: clamp(3.5rem,7vw,6rem) clamp(1rem,5vw,3rem);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-band::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.04'%3E%3Cpath d='M30 5C20 5 15 15 15 20C10 20 5 25 5 30C5 35 10 40 15 40C15 45 20 55 30 55C40 55 45 45 45 40C50 40 55 35 55 30C55 25 50 20 45 20C45 15 40 5 30 5Z'/%3E%3C/g%3E%3C/svg%3E") repeat;
+  pointer-events: none;
+}
+.cta-band h2 { font-family: var(--ff-display); font-size: clamp(2rem,5vw,3.5rem); color: white; margin-bottom: 1rem; font-style: italic; }
+.cta-band p { font-size: 1rem; color: rgba(255,255,255,0.75); max-width: 480px; margin: 0 auto 2.25rem; line-height: 1.8; }
+.btn-white { background: white; color: var(--rose-dk); box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+.btn-white:hover { background: var(--cream); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
+
+/* ─── Footer ─── */
+footer { background: var(--text); color: rgba(255,255,255,0.45); text-align: center; padding: 2rem; font-size: 0.8rem; }
+footer strong { color: rgba(255,255,255,0.8); font-family: var(--ff-display); font-style: italic; }
+</style>
+</head>
+<body>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop(event)">↑</button>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-brand-wrap">
+    <div class="nav-brand">Bloom <span>&</span> Petal</div>
+    <div class="nav-tagline">Luxury Floral Design</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="contact.html" class="nav-cta">Inquire Now</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="gallery.html" onclick="closeMobileNav()">Gallery</a>
+  <a href="packages.html" onclick="closeMobileNav()">Packages</a>
+  <a href="about.html" onclick="closeMobileNav()">About</a>
+  <a href="reviews.html" onclick="closeMobileNav()">Reviews</a>
+  <a href="contact.html" class="nav-cta" onclick="closeMobileNav()">Inquire Now</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <span class="petal-float">🌸</span>
+  <span class="petal-float">🌹</span>
+  <span class="petal-float">🌿</span>
+  <div class="page-hero-inner">
+    <div class="eyebrow fade-up">✦ Our Story</div>
+    <h1 class="fade-up fade-up-delay-1">Grown from <em>Passion</em>,<br>Rooted in <em>Beauty</em></h1>
+    <p class="fade-up fade-up-delay-2">Twelve years of turning fleeting blooms into lasting memories — one petal, one story, one celebration at a time.</p>
+  </div>
+</div>
+
+<section style="background: var(--white);">
+  <div class="section-inner">
+    <div class="story-grid">
+      <div class="story-img-stack fade-up">
+        <div class="story-img-main">
+          <img src="https://media.istockphoto.com/id/514375117/photo/flower-shop.jpg?s=612x612&w=0&k=20&c=wXcHH-VbOZ9qhaadMsGi88JY71nUNKtZzeRECCadlt8=" alt="Florist at work">
+        </div>
+        <div class="story-img-accent">
+          <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=400&q=80" alt="Beautiful floral arrangement">
+        </div>
+        <div class="story-badge">
+          <div class="badge-icon">🌸</div>
+          <div>
+            <div class="badge-text">Founded in 2012</div>
+            <div class="badge-sub">Addis Ababa, Ethiopia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-content fade-up fade-up-delay-2">
+        <div class="section-label">✦ Who We Are</div>
+        <h2 class="section-title">More Than Flowers —<br>We Create <em>Moments</em></h2>
+        <p class="section-body">
+          Bloom & Petal was born in a small studio in Notting Hill in 2012, when founder <strong>Isabella Harte</strong> left a career in interior design to follow her lifelong love of flowers. What began as a single-woman studio has grown into London's most sought-after luxury floral atelier, trusted by royalty, celebrities, and discerning families alike.
+        </p>
+        <p class="section-body" style="margin-top:1rem">
+          We believe flowers are not merely decoration — they are the silent language of emotion, the quiet poetry of your most cherished days. Every arrangement we craft is built on this conviction: that beauty, when designed with intention, changes how a moment feels forever.
+        </p>
+        <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">
+          <a href="packages.html" class="btn btn-rose btn-lg">Our Packages ✦</a>
+          <a href="contact.html" class="btn btn-outline btn-lg">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values-section">
+  <div class="section-inner" style="text-align:center">
+    <div class="section-label fade-up" style="margin:0 auto 0.5rem">✦ What We Believe</div>
+    <h2 class="section-title fade-up fade-up-delay-1" style="max-width:520px;margin:0 auto 0.75rem">The Values Behind<br>Every <span class="green-em">Bloom</span></h2>
+    <p class="section-body fade-up fade-up-delay-2" style="margin:0 auto 0">At the heart of everything we do, four principles guide the way we think, create, and care.</p>
+    <div class="values-grid" style="margin-top:3rem">
+
+      <div class="value-card fade-up">
+        <div class="value-icon">🌸</div>
+        <div class="value-title">Artistry First</div>
+        <p class="value-desc">Every arrangement is a handcrafted original. We approach each commission as a creative work, not a transaction — sculpting colour, texture, and form with a painter's sensibility.</p>
+      </div>
+
+      <div class="value-card sage fade-up fade-up-delay-1">
+        <div class="value-icon" style="background:var(--sage-lt)">🌿</div>
+        <div class="value-title">Sustainably Sourced</div>
+        <p class="value-desc">We partner only with farms that meet rigorous ethical and environmental standards. Beautiful flowers should leave the world more beautiful — not less.</p>
+      </div>
+
+      <div class="value-card fade-up fade-up-delay-2">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">Deep Listening</div>
+        <p class="value-desc">Before we touch a single stem, we listen. We ask about your story, your memories, the feeling you want a room — or a moment — to hold. Then we bring it to life.</p>
+      </div>
+
+      <div class="value-card gold fade-up fade-up-delay-3">
+        <div class="value-icon" style="background:var(--gold-lt)">✨</div>
+        <div class="value-title">Flawless Execution</div>
+        <p class="value-desc">From the first consultation to the final placement, our standard is perfection. Our logistics, our timing, our presentation — everything reflects the importance of your day.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-item fade-up"><div class="num">500+</div><div class="lbl">Events Styled</div></div>
+    <div class="stat-item fade-up fade-up-delay-1"><div class="num">12yr</div><div class="lbl">Of Excellence</div></div>
+    <div class="stat-item fade-up fade-up-delay-2"><div class="num">4.9★</div><div class="lbl">Client Rating</div></div>
+    <div class="stat-item fade-up fade-up-delay-3"><div class="num">30+</div><div class="lbl">Flower Varieties</div></div>
+  </div>
+</div>
+
+<section style="background:var(--white)">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:1rem">
+      <div class="section-label fade-up" style="margin:0 auto 0.75rem">✦ The Artisans</div>
+      <h2 class="section-title fade-up fade-up-delay-1" style="max-width:460px;margin:0 auto 0.75rem">The Hands Behind<br>Every <em>Petal</em></h2>
+      <p class="section-body fade-up fade-up-delay-2" style="margin:0 auto">Our small, devoted team of floral artists brings decades of combined expertise to every single commission.</p>
+    </div>
+    <div class="team-grid">
+
+      <div class="team-card fade-up">
+        <div class="team-img">
+          <img src="https://media.istockphoto.com/id/2162095372/photo/woman-portrait-and-happy-in-office-with-arms-crossed-fashion-mogul-and-pride-with.jpg?s=612x612&w=0&k=20&c=FAhDIgXyF4k-Hzr_TZa7_QsS38VSsPOmkSLxkD8GDfI=" alt="Eden Mersha">
+          <div class="team-overlay"></div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Eden Mersha</div>
+          <div class="team-role">Founder & Creative Director</div>
+          <p class="team-bio">Trained at the London Floral School and the École des Arts Floraux in Paris, Eden has spent 20 years transforming spaces with flowers that feel like living art.</p>
+        </div>
+      </div>
+
+      <div class="team-card fade-up fade-up-delay-1">
+        <div class="team-img">
+          <img src="https://media.istockphoto.com/id/1371934584/photo/portrait-of-a-confident-mature-businesswoman-working-in-a-modern-office.jpg?s=612x612&w=0&k=20&c=NF_IO6IEXY3HifRIhRqP0KDFJFdlFwaMwo3zfOOvKnQ=" alt="Yeabsira Getachew">
+          <div class="team-overlay"></div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Yeabsira Getachew</div>
+          <div class="team-role">Senior Floral Designer</div>
+          <p class="team-bio">With a background in botanical illustration, Yeabsira brings an artist's eye to structure and form. Her bridal arrangements have appeared in Vogue Brides and Martha Stewart Weddings.</p>
+        </div>
+      </div>
+
+      <div class="team-card fade-up fade-up-delay-2">
+        <div class="team-img">
+          <img src="https://media.istockphoto.com/id/1568051602/photo/smiling-businesswoman-posing-in-modern-office.jpg?s=612x612&w=0&k=20&c=6YE4Wjak2gqSKsNa72JgxjXNngQB4WuAEca6JKwFKVI=" alt="Wanofi Tsegaye">
+          <div class="team-overlay"></div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Wanofi Tsegaye</div>
+          <div class="team-role">Event Installations Lead</div>
+          <p class="team-bio">Wanofi's large-scale floral installations have graced the Tate Modern, Claridge's Hotel, and private estates across three continents. She turns entire rooms into immersive floral experiences.</p>
+        </div>
+      </div>
+
+      <div class="team-card fade-up fade-up-delay-3">
+        <div class="team-img">
+          <img src="https://media.istockphoto.com/id/2169213522/photo/business-woman-holding-a-tablet-in-a-modern-office-setting.jpg?s=612x612&w=0&k=20&c=efVGsPHtyWhzXXWHHO-2wnc-UU0qwsJLIJiF0JJNYJE=" alt="Yeabsira Addisu">
+          <div class="team-overlay"></div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Yeabsira Addisu</div>
+          <div class="team-role">Client Experience & Sourcing</div>
+          <p class="team-bio">Yeabsira manages every client relationship with warmth and precision, while leading our sustainable sourcing programme — cultivating partnerships with over 40 ethical flower farms worldwide.</p>
+        </div>
+      </div>
+
+      <div class="team-card fade-up fade-up-delay-4">
+        <div class="team-img">
+          <img src="https://media.istockphoto.com/id/1311655328/photo/im-the-best-asset-in-my-business.jpg?s=612x612&w=0&k=20&c=ebkVt_iY6rRjXvyx2CESPC8EtcWrv0nYt_y4IdKmN3M=" alt="Mekdes T/Mariam">
+          <div class="team-overlay"></div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Mekdes T/Mariam</div>
+          <div class="team-role">Floral Sculptor &amp; Colorist</div>
+          <p class="team-bio">Mekdes specializes in rare blooms and avant-garde color palettes. Her distinct styling combines structural floral architecture with soft, romantic color harmonies.</p>
+        </div>
+      </div>
+
+      <div class="team-card fade-up fade-up-delay-5">
+        <div class="team-img">
+          <img src="https://media.istockphoto.com/id/1724657496/photo/smiling-female-korean-corporate-employee-with-digital-device.jpg?s=612x612&w=0&k=20&c=erV8ZLOBegL4wOU1Ag6A24nW0IsbKuZ8j4AoYJ_vQrs=" alt="Alemtsehay Teklu">
+          <div class="team-overlay"></div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Alemtsehay Teklu</div>
+          <div class="team-role">Logistics &amp; Production Lead</div>
+          <p class="team-bio">Alemtsehay oversees structural builds and strict cold-chain management, ensuring hundreds of delicate blooms arrive on-site in immaculate condition, precisely on schedule.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(to bottom, var(--cream), var(--warm))">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:1rem">
+      <div class="section-label fade-up" style="margin:0 auto 0.75rem">✦ Our Journey</div>
+      <h2 class="section-title fade-up fade-up-delay-1" style="max-width:460px;margin:0 auto 0.75rem">Twelve Years in <em>Full Bloom</em></h2>
+    </div>
+    <div class="timeline-wrap">
+      <div class="timeline">
+
+        <div class="tl-item fade-up">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2012</div>
+          <div class="tl-title">The First Studio</div>
+          <p class="tl-body">Isabella opens a small atelier in Notting Hill with three buckets of garden roses and an unshakeable belief that flowers can change how life feels.</p>
+        </div>
+
+        <div class="tl-item fade-up">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2014</div>
+          <div class="tl-title">First Royal Commission</div>
+          <p class="tl-body">An introduction through a mutual friend leads to Bloom & Petal decorating a private birthday luncheon for a member of the Royal Family — cementing our reputation for the highest discretion and quality.</p>
+        </div>
+
+        <div class="tl-item fade-up">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2016</div>
+          <div class="tl-title">Vogue Feature & Team Expansion</div>
+          <p class="tl-body">A full editorial feature in Vogue Living attracts clients internationally. The team grows to eight artisans and the studio moves to a larger Chelsea space with a design gallery.</p>
+        </div>
+
+        <div class="tl-item fade-up">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2019</div>
+          <div class="tl-title">Sustainable Sourcing Pledge</div>
+          <p class="tl-body">We launch our Ethical Bloom Initiative, committing to source 100% of our flowers from certified sustainable farms — the first major London florist to do so.</p>
+        </div>
+
+        <div class="tl-item fade-up">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2024</div>
+          <div class="tl-title">Twelve Years & Counting</div>
+          <p class="tl-body">With over 500 events, 4.9-star ratings, and clients on every continent, Bloom & Petal remains driven by the same belief as day one: that extraordinary beauty is always worth creating.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <h2 class="fade-up">Ready to Begin Your Story?</h2>
+  <p class="fade-up fade-up-delay-1">Let us bring your vision to life with flowers that speak the words you can't quite find. Every great day deserves extraordinary blooms.</p>
+  <a href="contact.html" class="btn btn-white btn-lg fade-up fade-up-delay-2">Inquire Now ✦</a>
+</div>
+
+<footer>
+  <strong>Bloom & Petal</strong> &mdash; Luxury Floral Design &copy; 2024. Crafted with love in London.
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  const btn = document.getElementById('scrollTopBtn');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  btn.classList.toggle('visible', window.scrollY > 500);
+});
+function scrollToTop(e) { e.preventDefault(); window.scrollTo({ top:0, behavior:'smooth' }); }
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobileNav').classList.remove('remove');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+/* ─ Intersection observer for fade-up ─ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
